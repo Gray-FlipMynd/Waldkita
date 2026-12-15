@@ -25,6 +25,12 @@ export const SRS_SKILLS: readonly SrsSkillMeta[] = [
   { id: 'geo_compound', chapterGroup: 2, chapterLabel: 'Kap. 2 · Geometrie', ico: '📐', title: 'Zusammengesetzte Flächen', subtitle: 'L-Flächen zerlegen & addieren' },
   { id: 'geo_triangle', chapterGroup: 2, chapterLabel: 'Kap. 2 · Geometrie', ico: '⛺', title: 'Dreiecksfläche', subtitle: 'A = (g · h) ÷ 2 mit senkrechter Höhe' },
   { id: 'geo_scale', chapterGroup: 2, chapterLabel: 'Kap. 2 · Geometrie', ico: '📏', title: 'Maßstab 1 : n', subtitle: 'Plan ↔ Wirklichkeit (cm ↔ m)' },
+  { id: 'geo_square', chapterGroup: 2, chapterLabel: 'Kap. 2B · Formen', ico: '🟦', title: 'Quadrat: Fläche & Umfang', subtitle: 'A = a² und u = 4a (auch rückwärts)' },
+  { id: 'geo_para', chapterGroup: 2, chapterLabel: 'Kap. 2B · Formen', ico: '▱', title: 'Parallelogramm: Fläche & Umfang', subtitle: 'A = g · h mit senkrechter Höhe' },
+  { id: 'geo_trapez', chapterGroup: 2, chapterLabel: 'Kap. 2B · Formen', ico: '📐', title: 'Trapezfläche', subtitle: 'A = ((a + c) ÷ 2) · h' },
+  { id: 'geo_kite', chapterGroup: 2, chapterLabel: 'Kap. 2B · Formen', ico: '🪁', title: 'Drachenviereck: Fläche & Umfang', subtitle: 'A = (e · f) ÷ 2 über Diagonalen' },
+  { id: 'geo_rhombus', chapterGroup: 2, chapterLabel: 'Kap. 2B · Formen', ico: '🔶', title: 'Raute: Fläche & Umfang', subtitle: '4 gleiche Seiten (u = 4a) & A = (e · f) ÷ 2' },
+  { id: 'geo_circle', chapterGroup: 2, chapterLabel: 'Kap. 2B · Formen', ico: '⭕', title: 'Kreis: Umfang & Fläche (π = 3,14)', subtitle: 'u = π · d = 2πr und A = π · r²' },
   // Kapitel 3 · Prozent & Dreisatz
   { id: 'pct_conv', chapterGroup: 3, chapterLabel: 'Kap. 3 · Prozent', ico: '🪧', title: 'Prozentwert & Bruch ↔ %', subtitle: 'Anteile von 100 sicher bestimmen' },
   { id: 'pct_rabatt', chapterGroup: 3, chapterLabel: 'Kap. 3 · Prozent', ico: '🏷️', title: 'Rabatt & neuer Preis', subtitle: 'Prozentabzug vom Grundwert' },
@@ -35,11 +41,15 @@ export const SRS_SKILLS: readonly SrsSkillMeta[] = [
   { id: 'stat_median', chapterGroup: 4, chapterLabel: 'Kap. 4 · Statistik', ico: '📊', title: 'Median & Spannweite', subtitle: 'Erst ordnen, dann Mitte ablesen' },
   { id: 'stat_prob', chapterGroup: 4, chapterLabel: 'Kap. 4 · Zufall', ico: '🌰', title: 'Laplace-Wahrscheinlichkeit', subtitle: 'Günstige ÷ Mögliche (gekürzt)' },
   { id: 'stat_tree', chapterGroup: 4, chapterLabel: 'Kap. 4 · Zufall', ico: '🎲', title: 'Baumdiagramm (Pfadregel)', subtitle: 'Zwei Züge entlang des Pfades ×' },
-  // Kapitel 5 · Lineare Funktionen
-  { id: 'lin_eval', chapterGroup: 5, chapterLabel: 'Kap. 5 · Funktionen', ico: '🪵', title: 'Funktionswert y = m·x + b', subtitle: 'Vorwärts & rückwärts rechnen' },
-  { id: 'lin_slope', chapterGroup: 5, chapterLabel: 'Kap. 5 · Funktionen', ico: '📐', title: 'Steigung m aus 2 Punkten', subtitle: 'm = (y₂ − y₁) ÷ (x₂ − x₁)' },
-  { id: 'lin_zero', chapterGroup: 5, chapterLabel: 'Kap. 5 · Funktionen', ico: '📉', title: 'Nullstelle & negative Steigung', subtitle: 'Wann gilt y = 0?' },
-  { id: 'lin_inter', chapterGroup: 5, chapterLabel: 'Kap. 5 · Funktionen', ico: '⚖️', title: 'Schnittpunkt zweier Tarife', subtitle: 'Gleichsetzen & vergleichen' },
+  // Kapitel 5 · Lineare & Quadratische Funktionen
+  { id: 'lin_eval', chapterGroup: 5, chapterLabel: 'Kap. 5A · Linear', ico: '🪵', title: 'Funktionswert y = m·x + b', subtitle: 'Vorwärts & rückwärts rechnen' },
+  { id: 'lin_slope', chapterGroup: 5, chapterLabel: 'Kap. 5A · Linear', ico: '📐', title: 'Steigung m aus 2 Punkten', subtitle: 'm = (y₂ − y₁) ÷ (x₂ − x₁)' },
+  { id: 'lin_zero', chapterGroup: 5, chapterLabel: 'Kap. 5A · Linear', ico: '📉', title: 'Nullstelle & negative Steigung', subtitle: 'Wann gilt y = 0?' },
+  { id: 'lin_inter', chapterGroup: 5, chapterLabel: 'Kap. 5A · Linear', ico: '⚖️', title: 'Schnittpunkt zweier Tarife', subtitle: 'Gleichsetzen & vergleichen' },
+  { id: 'quad_binom', chapterGroup: 5, chapterLabel: 'Kap. 5B · Binome', ico: '🧩', title: 'Binomische Formeln (vor & zurück)', subtitle: '(a ± b)² & 3. Binomische Formel' },
+  { id: 'quad_factor', chapterGroup: 5, chapterLabel: 'Kap. 5B · Nullprodukt', ico: '✂️', title: 'Ausklammern (x² + p·x = 0)', subtitle: 'x ausklammern → beide Nullstellen' },
+  { id: 'quad_pq', chapterGroup: 5, chapterLabel: 'Kap. 5B · p-q-Formel', ico: '🧮', title: 'p-q-Formel & Quadratische Ergänzung', subtitle: 'Normieren, Diskriminante & x₁,₂' },
+  { id: 'quad_vertex', chapterGroup: 5, chapterLabel: 'Kap. 5B · Parabeln', ico: '🏹', title: 'Scheitelpunktform & Parabeln', subtitle: 'y = (x − d)² + e & Normalform' },
   // Kapitel 6 · Volumen, Körper & Einheiten
   { id: 'vol_units', chapterGroup: 6, chapterLabel: 'Kap. 6 · Volumen', ico: '💧', title: 'Liter, ml, cm³ & dm³', subtitle: '1 dm³ = 1 Liter = 1.000 ml' },
   { id: 'vol_cuboid', chapterGroup: 6, chapterLabel: 'Kap. 6 · Volumen', ico: '🧱', title: 'Würfel & Quader (V = a·b·c)', subtitle: 'Volumen & Füllhöhe rückwärts' },
@@ -66,7 +76,7 @@ export function getSrsNow(st: SaveState, baseNow: number = Date.now()): number {
   return baseNow + offset * DAY_MS;
 }
 
-/** Map any chapter task ID to one of the 24 core Grade-10 MBA skills. */
+/** Map any chapter task ID to one of the 34 core Grade-10 MBA skills. */
 export function mapTaskToSkillId(chapterId: ChapterId, taskId: string): SrsSkillId {
   const id = taskId.toLowerCase();
   if (chapterId === 'ch01b') return 'frac_mul_div';
@@ -80,6 +90,14 @@ export function mapTaskToSkillId(chapterId: ChapterId, taskId: string): SrsSkill
     if (id.includes('tri')) return 'geo_triangle';
     if (id.includes('lshape') || id.includes('compound') || id.includes('cut')) return 'geo_compound';
     return 'geo_rect';
+  }
+  if (chapterId === 'ch02b') {
+    if (id.includes('circle')) return 'geo_circle';
+    if (id.includes('rhombus')) return 'geo_rhombus';
+    if (id.includes('kite')) return 'geo_kite';
+    if (id.includes('trapez')) return 'geo_trapez';
+    if (id.includes('para')) return 'geo_para';
+    return 'geo_square';
   }
   if (chapterId === 'ch03') {
     if (id.includes('anti')) return 'pct_anti';
@@ -98,6 +116,12 @@ export function mapTaskToSkillId(chapterId: ChapterId, taskId: string): SrsSkill
     if (id.includes('neg') || id.includes('zero') || id.includes('zip')) return 'lin_zero';
     if (id.includes('slope') || id.includes('two_points')) return 'lin_slope';
     return 'lin_eval';
+  }
+  if (chapterId === 'ch05b') {
+    if (id.includes('binom')) return 'quad_binom';
+    if (id.includes('factor')) return 'quad_factor';
+    if (id.includes('pq') || id.includes('complete') || id.includes('toss') || id.includes('ex5b_app')) return 'quad_pq';
+    return 'quad_vertex';
   }
   // ch06
   if (id.includes('cyl') || id.includes('spring') || id.includes('barrel')) return 'vol_cyl';
@@ -160,19 +184,22 @@ export function recordChapterOutcome(
  * before SRS tracking existed. Never overwrites existing cards.
  */
 export function syncCardsFromCompletedChapters(st: SaveState, nowMs: number = getSrsNow(st)): void {
-  const completedGroups: Array<[1 | 2 | 3 | 4 | 5 | 6, number | null]> = [
+  const completedGroups: Array<[1 | 2 | 3 | 4 | 5 | 6, number | null, ((id: SrsSkillId) => boolean)?]> = [
     [1, st.ch01.completedAt ?? st.ch01b.completedAt],
-    [2, st.ch02.completedAt],
+    [2, st.ch02.completedAt, id => id === 'geo_rect' || id === 'geo_compound' || id === 'geo_triangle' || id === 'geo_scale'],
+    [2, st.ch02b.completedAt, id => id === 'geo_square' || id === 'geo_para' || id === 'geo_trapez' || id === 'geo_kite' || id === 'geo_rhombus' || id === 'geo_circle'],
     [3, st.ch03.completedAt],
     [4, st.ch04.completedAt],
-    [5, st.ch05.completedAt],
+    [5, st.ch05.completedAt, id => id === 'lin_eval' || id === 'lin_slope' || id === 'lin_zero' || id === 'lin_inter'],
+    [5, st.ch05b.completedAt, id => id === 'quad_binom' || id === 'quad_factor' || id === 'quad_pq' || id === 'quad_vertex'],
     [6, st.ch06.completedAt]
   ];
-  for (const [grp, completedAt] of completedGroups) {
+  for (const [grp, completedAt, filterFn] of completedGroups) {
     if (!completedAt) continue;
     const baseTs = Math.min(nowMs, completedAt);
     for (const sk of SRS_SKILLS) {
       if (sk.chapterGroup !== grp) continue;
+      if (filterFn && !filterFn(sk.id)) continue;
       if (st.srs.cards[sk.id]) continue;
       st.srs.cards[sk.id] = {
         skillId: sk.id,
@@ -313,7 +340,7 @@ export interface ChapterReadiness {
 }
 
 export interface ExamReadinessSummary {
-  /** Overall MBA exam readiness across all 24 skills (0..100). */
+  /** Overall MBA exam readiness across all 34 skills (0..100). */
   overallPct: number;
   /** Freshness among unlocked cards only (0..100). */
   activeFreshnessPct: number;
@@ -327,10 +354,10 @@ export interface ExamReadinessSummary {
 export function computeExamReadiness(st: SaveState, nowMs: number = getSrsNow(st)): ExamReadinessSummary {
   const groupMeta: Array<{ group: 1 | 2 | 3 | 4 | 5 | 6; title: string; ico: string; done: boolean }> = [
     { group: 1, title: 'Kap. 1 · Bruchrechnung', ico: '🚐', done: isChapterDone(st, 'ch01') && isChapterDone(st, 'ch01b') },
-    { group: 2, title: 'Kap. 2 · Geometrie', ico: '🌳', done: isChapterDone(st, 'ch02') },
+    { group: 2, title: 'Kap. 2 · Geometrie', ico: '🌳', done: isChapterDone(st, 'ch02') && isChapterDone(st, 'ch02b') },
     { group: 3, title: 'Kap. 3 · Prozent & Dreisatz', ico: '🪧', done: isChapterDone(st, 'ch03') },
     { group: 4, title: 'Kap. 4 · Statistik & Zufall', ico: '🔥', done: isChapterDone(st, 'ch04') },
-    { group: 5, title: 'Kap. 5 · Lineare Funktionen', ico: '🪵', done: isChapterDone(st, 'ch05') },
+    { group: 5, title: 'Kap. 5 · Funktionen (Lin. & Quadr.)', ico: '🪵', done: isChapterDone(st, 'ch05') && isChapterDone(st, 'ch05b') },
     { group: 6, title: 'Kap. 6 · Volumen & Körper', ico: '💧', done: isChapterDone(st, 'ch06') }
   ];
 
@@ -607,6 +634,204 @@ export function generateRecallVariant(skillId: SrsSkillId, seed: number): TaskDe
       };
     }
 
+    case 'geo_square': {
+      if (idx % 2 === 0) {
+        const sides = [5, 7, 9] as const;
+        const a = sides[Math.floor(idx / 2) % sides.length];
+        return {
+          id: `srs_${skillId}_${idx}`,
+          phase: 2,
+          title: 'Erinnerungskarte · Quadrat',
+          prompt: `Ein quadratisches Spiel- &amp; Bewegungsfeld hat die Seitenlänge <b>a = ${a} m</b>. Berechne zuerst den <b>Flächeninhalt A</b> (m²) und den <b>Umfang u</b> (m)!`,
+          fields: [
+            { kind: 'number', label: 'Flächeninhalt A (m²)', placeholder: '?' },
+            { kind: 'number', label: 'Umfang u (m)', placeholder: '?' }
+          ],
+          solution: [a * a, 4 * a],
+          hints: [
+            'Beim Quadrat sind alle 4 Seiten gleich lang: A = a · a und u = 4 · a.',
+            `A = ${a} · ${a} und u = 4 · ${a}.`,
+            `Fläche A = ${a * a} m² und Umfang u = ${4 * a} m!`
+          ]
+        };
+      }
+      const perims = [24, 32, 40] as const;
+      const u = perims[Math.floor(idx / 2) % perims.length];
+      const a = u / 4;
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 2,
+        title: 'Erinnerungskarte · Quadrat (rückwärts)',
+        prompt: `Um ein quadratisches Gartengelände verläuft ein Zaun mit genau <b>u = ${u} m</b> Umfang. Wie lang ist eine <b>Seite a</b> und wie groß ist die <b>Fläche A</b>?`,
+        fields: [
+          { kind: 'number', label: 'Seitenlänge a (m)', placeholder: '?' },
+          { kind: 'number', label: 'Fläche A (m²)', placeholder: '?' }
+        ],
+        solution: [a, a * a],
+        hints: [
+          'Zuerst a = u ÷ 4 berechnen, danach die Fläche A = a · a.',
+          `a = ${u} ÷ 4 = ${a} m → A = ${a} · ${a}.`,
+          `Seitenlänge a = ${a} m und Fläche A = ${a * a} m²!`
+        ]
+      };
+    }
+
+    case 'geo_para': {
+      const cases: Array<[number, number, number]> = [
+        [7, 5, 4], [9, 6, 4], [8, 6, 5], [10, 6, 4], [6, 5, 4], [11, 5, 4]
+      ];
+      const [a, b, h] = pick(cases);
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 2,
+        title: 'Erinnerungskarte · Parallelogramm',
+        prompt: `Ein Parallelogramm hat die Grundseite <b>a = ${a} m</b>, die schräge Seite <b>b = ${b} m</b> und die <b>senkrechte Höhe h = ${h} m</b>. Berechne <b>Fläche A</b> und <b>Umfang u</b>!`,
+        fields: [
+          { kind: 'number', label: 'Fläche A (m²)', placeholder: '?' },
+          { kind: 'number', label: 'Umfang u (m)', placeholder: '?' }
+        ],
+        solution: [a * h, 2 * (a + b)],
+        hints: [
+          'Für die Fläche nimmt man immer Grundseite × senkrechte Höhe (A = a · h); für den Umfang alle 4 Außenkanten (u = 2a + 2b).',
+          `A = ${a} · ${h} und u = 2 · ${a} + 2 · ${b}.`,
+          `Fläche A = ${a * h} m² und Umfang u = ${2 * (a + b)} m!`
+        ]
+      };
+    }
+
+    case 'geo_trapez': {
+      const cases: Array<[number, number, number]> = [
+        [10, 6, 4], [12, 4, 5], [9, 5, 4], [14, 6, 3], [11, 7, 5], [13, 5, 4]
+      ];
+      const [a, c, h] = pick(cases);
+      const mid = (a + c) / 2;
+      const area = mid * h;
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 2,
+        title: 'Erinnerungskarte · Trapezfläche',
+        prompt: `Ein trapezförmiges Dach hat die parallelen Seiten <b>a = ${a} m</b> und <b>c = ${c} m</b> sowie die Höhe <b>h = ${h} m</b>. Berechne die <b>Fläche A</b> in m²!`,
+        fields: [{ kind: 'number', label: 'Fläche A (m²)', placeholder: '?' }],
+        solution: [area],
+        hints: [
+          'Trapez-Formel: A = ((a + c) ÷ 2) · h.',
+          `Mittlere Länge: (${a} + ${c}) ÷ 2 = ${mid} m, dann × ${h}.`,
+          `Die Trapezfläche beträgt ${area} m²!`
+        ]
+      };
+    }
+
+    case 'geo_kite': {
+      const cases: Array<[number, number]> = [
+        [10, 6], [12, 8], [14, 6], [9, 8], [16, 10], [15, 8]
+      ];
+      const [e, f] = pick(cases);
+      const area = (e * f) / 2;
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 2,
+        title: 'Erinnerungskarte · Drachenviereck',
+        prompt: `Ein Winddrachen (Drachenviereck) hat die beiden senkrechten Diagonalen <b>e = ${e} dm</b> und <b>f = ${f} dm</b>. Berechne den <b>Flächeninhalt A</b> in dm²!`,
+        fields: [{ kind: 'number', label: 'Fläche A (dm²)', placeholder: '?' }],
+        solution: [area],
+        hints: [
+          'Drachen-Formel über die gekreuzten Diagonalen: A = (e · f) ÷ 2.',
+          `Rechne (${e} · ${f}) ÷ 2 = ${e * f} ÷ 2.`,
+          `Die Drachenfläche beträgt ${area} dm²!`
+        ]
+      };
+    }
+
+    case 'geo_rhombus': {
+      if (idx % 2 === 0) {
+        const diagCases: Array<[number, number, number]> = [
+          [8, 6, 5], [16, 12, 10], [24, 10, 13]
+        ];
+        const [e, f, a] = diagCases[Math.floor(idx / 2) % diagCases.length];
+        const area = (e * f) / 2;
+        return {
+          id: `srs_${skillId}_${idx}`,
+          phase: 2,
+          title: 'Erinnerungskarte · Raute',
+          prompt: `Eine Raute hat die Seitenlänge <b>a = ${a} dm</b> und die Diagonalen <b>e = ${e} dm</b> sowie <b>f = ${f} dm</b>. Berechne <b>Fläche A</b> und <b>Umfang u</b>!`,
+          fields: [
+            { kind: 'number', label: 'Fläche A (dm²)', placeholder: '?' },
+            { kind: 'number', label: 'Umfang u (dm)', placeholder: '?' }
+          ],
+          solution: [area, 4 * a],
+          hints: [
+            'Bei der Raute gilt A = (e · f) ÷ 2 und wegen der 4 gleich langen Seiten u = 4 · a.',
+            `A = (${e} · ${f}) ÷ 2 = ${area} dm² und u = 4 · ${a}.`,
+            `Fläche A = ${area} dm² und Umfang u = ${4 * a} dm!`
+          ]
+        };
+      }
+      const baseCases: Array<[number, number]> = [[7, 5], [9, 6], [6, 5]];
+      const [a, h] = baseCases[Math.floor(idx / 2) % baseCases.length];
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 2,
+        title: 'Erinnerungskarte · Raute (a & h)',
+        prompt: `Eine Raute hat die Seitenlänge <b>a = ${a} m</b> und die senkrechte Höhe <b>h = ${h} m</b>. Berechne <b>Fläche A</b> (wie beim Parallelogramm) und <b>Umfang u</b>!`,
+        fields: [
+          { kind: 'number', label: 'Fläche A (m²)', placeholder: '?' },
+          { kind: 'number', label: 'Umfang u (m)', placeholder: '?' }
+        ],
+        solution: [a * h, 4 * a],
+        hints: [
+          'Jede Raute ist auch ein Parallelogramm mit 4 gleichen Seiten: A = a · h und u = 4 · a.',
+          `A = ${a} · ${h} und u = 4 · ${a}.`,
+          `Fläche A = ${a * h} m² und Umfang u = ${4 * a} m!`
+        ]
+      };
+    }
+
+    case 'geo_circle': {
+      if (idx % 2 === 0) {
+        const rCases: Array<[number, string]> = [[5, 'm'], [4, 'm'], [6, 'dm']];
+        const [r, unit] = rCases[Math.floor(idx / 2) % rCases.length];
+        const u = Math.round(2 * 3.14 * r * 100) / 100;
+        const area = Math.round(3.14 * r * r * 100) / 100;
+        return {
+          id: `srs_${skillId}_${idx}`,
+          phase: 2,
+          title: 'Erinnerungskarte · Kreis (π = 3,14)',
+          prompt: `Ein Kreis hat den <b>Radius r = ${r} ${unit}</b>. Berechne zuerst den <b>Umfang u</b> und dann die <b>Fläche A</b> (mit <b>π = 3,14</b>)!`,
+          fields: [
+            { kind: 'number', label: `Umfang u (${unit})`, placeholder: '?' },
+            { kind: 'number', label: `Fläche A (${unit}²)`, placeholder: '?' }
+          ],
+          solution: [u, area],
+          hints: [
+            'Umfang: u = 2 · π · r. Fläche: A = π · r² = π · r · r.',
+            `u = 2 · 3,14 · ${r} und A = 3,14 · ${r} · ${r}.`,
+            `Umfang u = ${String(u).replace('.', ',')} ${unit} und Fläche A = ${String(area).replace('.', ',')} ${unit}²!`
+          ]
+        };
+      }
+      const dCases: Array<[number, string]> = [[6, 'm'], [20, 'cm'], [10, 'dm']];
+      const [d, unit] = dCases[Math.floor(idx / 2) % dCases.length];
+      const r = d / 2;
+      const u = Math.round(3.14 * d * 100) / 100;
+      const area = Math.round(3.14 * r * r * 100) / 100;
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 2,
+        title: 'Erinnerungskarte · Kreis (Durchmesser d)',
+        prompt: `Ein Kreis hat den <b>Durchmesser d = ${d} ${unit}</b>. Berechne zuerst den <b>Umfang u</b> und dann die <b>Fläche A</b> (mit <b>π = 3,14</b>)!`,
+        fields: [
+          { kind: 'number', label: `Umfang u (${unit})`, placeholder: '?' },
+          { kind: 'number', label: `Fläche A (${unit}²)`, placeholder: '?' }
+        ],
+        solution: [u, area],
+        hints: [
+          'Umfang u = π · d. Für die Fläche zuerst den Radius halbieren: r = d ÷ 2, dann A = π · r².',
+          `r = ${r} ${unit} → u = 3,14 · ${d} und A = 3,14 · ${r} · ${r}.`,
+          `Umfang u = ${String(u).replace('.', ',')} ${unit} und Fläche A = ${String(area).replace('.', ',')} ${unit}²!`
+        ]
+      };
+    }
+
     case 'pct_conv': {
       const cases: Array<[number, number]> = [
         [20, 150], [25, 80], [15, 200], [30, 90], [10, 240], [40, 50]
@@ -871,6 +1096,136 @@ export function generateRecallVariant(skillId: SrsSkillId, seed: number): TaskDe
           `Setze beide Terme gleich: ${mA} · x + ${bA} = ${mB} · x + ${bB}.`,
           `Bringe x auf eine Seite (${mA - mB} · x = ${bB - bA}) und teile durch ${mA - mB}.`,
           `Beide Angebote schneiden sich genau bei x = ${xHit}!`
+        ]
+      };
+    }
+
+    case 'quad_binom': {
+      if (idx % 2 === 0) {
+        const fwdCases: Array<[string, string, number, number]> = [
+          ['(x + 4)²', 'x² + ?·x + ?', 8, 16],
+          ['(x − 6)²', 'x² − ?·x + ?', 12, 36],
+          ['(x + 7)²', 'x² + ?·x + ?', 14, 49]
+        ];
+        const [lhs, rhs, mid, sq] = fwdCases[Math.floor(idx / 2) % fwdCases.length];
+        const bVal = Math.round(Math.sqrt(sq));
+        return {
+          id: `srs_${skillId}_${idx}`,
+          phase: 5,
+          title: 'Erinnerungskarte · Binomische Formel',
+          prompt: `Wende die Binomische Formel an: <b>${lhs} = ${rhs}</b>. Bestimme die Zahl vor x (<b>2·a·b</b>) und das Endglied (<b>b²</b>)!`,
+          fields: [
+            { kind: 'number', label: 'Faktor vor x (2·a·b)', placeholder: '?' },
+            { kind: 'number', label: 'Endglied (b²)', placeholder: '?' }
+          ],
+          solution: [mid, sq],
+          hints: [
+            `Achte auf das Mittelglied 2 · x · ${bVal}!`,
+            `2 · ${bVal} = ${mid} und ${bVal}² = ${sq}.`,
+            `${lhs} = ${rhs.replace('?', String(mid)).replace('?', String(sq))}!`
+          ]
+        };
+      }
+      const revCases: Array<[number, number]> = [[25, 5], [64, 8], [81, 9]];
+      const [sq, root] = revCases[Math.floor(idx / 2) % revCases.length];
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 5,
+        title: 'Erinnerungskarte · 3. Binomische Formel rückwärts',
+        prompt: `Faktorisiere mit der 3. Binomischen Formel rückwärts: <b>x² − ${sq} = (x + ?) · (x − ?)</b>. Welche positive Zahl steht in beiden Klammern?`,
+        fields: [{ kind: 'number', label: 'Zahl in beiden Klammern', placeholder: '?' }],
+        solution: [root],
+        hints: [
+          '3. Binomische Formel: a² − b² = (a + b) · (a − b).',
+          `Ziehe die Wurzel aus ${sq}: √${sq}.`,
+          `x² − ${sq} = (x + ${root}) · (x − ${root})!`
+        ]
+      };
+    }
+
+    case 'quad_factor': {
+      const cases: Array<[string, number, number]> = [
+        ['x² − 6·x = 0', 0, 6],
+        ['x² + 4·x = 0', -4, 0],
+        ['x² − 10·x = 0', 0, 10],
+        ['x² + 8·x = 0', -8, 0],
+        ['x² − 12·x = 0', 0, 12],
+        ['x² + 5·x = 0', -5, 0]
+      ];
+      const [eq, x1, x2] = pick(cases);
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 5,
+        title: 'Erinnerungskarte · Ausklammern (Nullprodukt)',
+        prompt: `Löse die quadratische Gleichung <b>${eq}</b> durch <b>Ausklammern von x</b> und ordne beide Lösungen von klein nach groß (<b>x₁ &lt; x₂</b>)!`,
+        fields: [
+          { kind: 'number', label: 'Kleinere Lösung x₁', placeholder: '?', allowNegative: true },
+          { kind: 'number', label: 'Größere Lösung x₂', placeholder: '?', allowNegative: true }
+        ],
+        solution: [x1, x2],
+        hints: [
+          'Klammere x aus: x · (x ± k) = 0. Wann ist der erste Faktor x gleich 0?',
+          'Eine Lösung ist immer x = 0; die zweite macht die Klammer zu 0.',
+          `Die Lösungen sind x₁ = ${x1} und x₂ = ${x2}!`
+        ]
+      };
+    }
+
+    case 'quad_pq': {
+      const cases: Array<[string, number, number, number, number]> = [
+        ['x² − 6·x + 5 = 0', -6, 5, 1, 5],
+        ['x² + 4·x − 5 = 0', 4, -5, -5, 1],
+        ['x² − 8·x + 12 = 0', -8, 12, 2, 6],
+        ['x² + 2·x − 8 = 0', 2, -8, -4, 2],
+        ['x² − 4·x − 12 = 0', -4, -12, -2, 6],
+        ['x² + 6·x + 8 = 0', 6, 8, -4, -2]
+      ];
+      const [eq, p, q, x1, x2] = pick(cases);
+      const halfNeg = -p / 2;
+      const disc = halfNeg * halfNeg - q;
+      const root = Math.sqrt(disc);
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 5,
+        title: 'Erinnerungskarte · p-q-Formel',
+        prompt: `Löse <b>${eq}</b> mit der p-q-Formel (<b>x₁,₂ = −p/2 ± √((p/2)² − q)</b>) und ordne <b>x₁ &lt; x₂</b>!`,
+        fields: [
+          { kind: 'number', label: 'Kleinere Lösung x₁', placeholder: '?', allowNegative: true },
+          { kind: 'number', label: 'Größere Lösung x₂', placeholder: '?', allowNegative: true }
+        ],
+        solution: [x1, x2],
+        hints: [
+          `p = ${p} und q = ${q} → −p/2 = ${halfNeg}. Achte bei negativem q auf −(−q) = +q!`,
+          `Unter der Wurzel: ${halfNeg * halfNeg} − (${q}) = ${disc} → √${disc} = ${root}.`,
+          `x₁ = ${x1} und x₂ = ${x2}!`
+        ]
+      };
+    }
+
+    case 'quad_vertex': {
+      const cases: Array<[string, number, number, string]> = [
+        ['y = x² − 4·x + 6', 2, 2, '(x − 2)² + 2'],
+        ['y = x² + 6·x + 10', -3, 1, '(x + 3)² + 1'],
+        ['y = x² − 8·x + 15', 4, -1, '(x − 4)² − 1'],
+        ['y = x² + 2·x − 3', -1, -4, '(x + 1)² − 4'],
+        ['y = x² − 6·x + 12', 3, 3, '(x − 3)² + 3'],
+        ['y = x² + 4·x + 7', -2, 3, '(x + 2)² + 3']
+      ];
+      const [expr, d, e, hintForm] = pick(cases);
+      return {
+        id: `srs_${skillId}_${idx}`,
+        phase: 5,
+        title: 'Erinnerungskarte · Scheitelpunkt S(d | e)',
+        prompt: `Bringe die Parabel <b>${expr}</b> per quadratischer Ergänzung in die Scheitelpunktform und lies den <b>Scheitelpunkt S(d | e)</b> ab!`,
+        fields: [
+          { kind: 'number', label: 'Scheitel x-Wert d', placeholder: '?', allowNegative: true },
+          { kind: 'number', label: 'Scheitel y-Wert e', placeholder: '?', allowNegative: true }
+        ],
+        solution: [d, e],
+        hints: [
+          'Halbiere die Zahl vor x und quadriere sie für die quadratische Ergänzung!',
+          `Scheitelpunktform: y = ${hintForm} (Achtung Vorzeichen bei d!).`,
+          `Der Scheitelpunkt liegt bei S(${d} | ${e})!`
         ]
       };
     }

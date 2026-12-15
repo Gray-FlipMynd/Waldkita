@@ -47,10 +47,10 @@ export function createDefaultAdaptiveState(): AdaptiveState {
 }
 
 export function chapterIdToGroup(id: ChapterId): ChapterGroup {
-  if (id === 'ch02') return 2;
+  if (id === 'ch02' || id === 'ch02b') return 2;
   if (id === 'ch03') return 3;
   if (id === 'ch04') return 4;
-  if (id === 'ch05') return 5;
+  if (id === 'ch05' || id === 'ch05b') return 5;
   if (id === 'ch06') return 6;
   return 1;
 }

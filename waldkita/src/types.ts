@@ -24,7 +24,7 @@ export interface WorldZone {
   teaser: string;
 }
 
-export type ChapterId = 'ch01' | 'ch01b' | 'ch02' | 'ch03' | 'ch04' | 'ch05' | 'ch06';
+export type ChapterId = 'ch01' | 'ch01b' | 'ch02' | 'ch02b' | 'ch03' | 'ch04' | 'ch05' | 'ch05b' | 'ch06';
 
 export type FieldDef =
   | { kind: 'refine_cake'; baseNum: number; baseDen: number; maxFactor: number; targetFactor: number; mode?: 'bars' | 'cake' }
@@ -37,6 +37,8 @@ export type FieldDef =
   | { kind: 'rect_grid'; w: number; h: number; mode: 'area' | 'perimeter' }
   | { kind: 'lshape_cut'; totalW: number; totalH: number; cutW: number; cutH: number }
   | { kind: 'tri_fold'; base: number; height: number }
+  | { kind: 'para_shear'; base: number; height: number }
+  | { kind: 'kite_box'; e: number; f: number }
   | { kind: 'scale_ruler'; maxCm: number; targetCm: number; scale: number; objectLabel: string }
   | { kind: 'pct_grid'; litCount: number; fracLabel: string }
   | { kind: 'pct_bar'; totalLabel: string; targetPct: number }
@@ -52,6 +54,10 @@ export type FieldDef =
   | { kind: 'neg_slope'; startY: number; dropPerStep: number; maxX: number }
   | { kind: 'intersect_slider'; mA: number; bA: number; mB: number; bB: number; maxX: number; targetX: number }
   | { kind: 'zipline_span'; xStart: number; yStart: number; xEnd: number; yEnd: number }
+  | { kind: 'binom_square'; aLabel: string; b: number }
+  | { kind: 'quad_complete'; p: number; q: number }
+  | { kind: 'parabola_vertex'; targetD: number; targetE: number }
+  | { kind: 'parabola_fence'; halfPerim: number; optX: number }
   | { kind: 'liter_pour'; cupMl: number; targetCups: number }
   | { kind: 'cuboid_layers'; a: number; b: number; c: number }
   | { kind: 'surface_net'; a: number; b: number; c: number }
@@ -74,6 +80,11 @@ export type TaskVisual =
   | { type: 'rect_blueprint'; aLabel: string; bLabel: string; title: string }
   | { type: 'lshape_blueprint'; totalW: number; totalH: number; topW: number; rightH: number; askMissing: 'left' | 'innerH' }
   | { type: 'tri_blueprint'; baseLabel: string; heightLabel: string; slantLabel?: string }
+  | { type: 'square_blueprint'; aLabel: string; title: string }
+  | { type: 'para_blueprint'; baseLabel: string; slantLabel: string; heightLabel: string }
+  | { type: 'trapez_blueprint'; aLabel: string; cLabel: string; hLabel: string; sideLabel?: string }
+  | { type: 'rhombus_blueprint'; eLabel: string; fLabel: string; aLabel: string }
+  | { type: 'circle_blueprint'; rLabel?: string; dLabel?: string; mode: 'circumference' | 'area' | 'both' }
   | { type: 'scale_bridge'; scale: number; planLabel: string; realLabel: string; direction: 'toReal' | 'toPlan' }
   | { type: 'double_compare'; sideA: number; sideB: number }
   | { type: 'pct_bridge'; fromNum: number; fromDen: number; factor: number }
@@ -94,6 +105,13 @@ export type TaskVisual =
   | { type: 'point_check_box'; formula: string; px: number; py: number }
   | { type: 'parallel_graph'; m: number; b1: number; b2: number; xMax: number; yMax: number }
   | { type: 'tariff_compare_bars'; xVal: number; eqA: string; eqB: string; valA: number; valB: number }
+  | { type: 'binom_reverse'; eqA: string; eqB: string }
+  | { type: 'factor_box'; expr: string; factored: string }
+  | { type: 'pq_bridge'; eq: string; pLabel: string; qLabel: string }
+  | { type: 'pq_norm_box'; rawEq: string; divisor: number }
+  | { type: 'parabola_graph'; a: number; d: number; e: number; xMin: number; xMax: number; yMin: number; yMax: number; title: string }
+  | { type: 'parabola_arch'; span: number; peakH: number; askX: number; eqLabel: string }
+  | { type: 'parabola_toss'; startH: number; peakX: number; peakH: number; landX: number; eqLabel: string }
   | { type: 'unit_ladder' }
   | { type: 'cube_box'; edgeLabel: string }
   | { type: 'cuboid_blueprint'; aLabel: string; bLabel: string; cLabel: string; note?: string }
@@ -114,9 +132,11 @@ export interface TaskDef {
     adaptiveKind?:
       | 'reduce' | 'add' | 'sub' | 'mixed' | 'mul' | 'div'
       | 'rect' | 'compound' | 'triangle' | 'scale'
+      | 'square' | 'para' | 'trapez' | 'kite_rhombus' | 'circle'
       | 'pct_conv' | 'pct_val' | 'rabatt' | 'dreisatz'
       | 'freq' | 'mean_med' | 'prob' | 'tree'
       | 'func_val' | 'slope_b' | 'two_points' | 'intersect'
+      | 'binom' | 'pq_formula' | 'vertex_form' | 'quad_app'
       | 'vol_units' | 'vol_cuboid' | 'vol_surface' | 'vol_cyl';
     customCheck?: (vals: (number | string)[]) => string | null;
   };
@@ -166,9 +186,11 @@ export interface ChapterProgress {
 export type SrsSkillId =
   | 'frac_reduce' | 'frac_add_sub' | 'frac_mixed' | 'frac_mul_div'
   | 'geo_rect' | 'geo_compound' | 'geo_triangle' | 'geo_scale'
+  | 'geo_square' | 'geo_para' | 'geo_trapez' | 'geo_kite' | 'geo_rhombus' | 'geo_circle'
   | 'pct_conv' | 'pct_rabatt' | 'pct_prop' | 'pct_anti'
   | 'stat_mean' | 'stat_median' | 'stat_prob' | 'stat_tree'
   | 'lin_eval' | 'lin_slope' | 'lin_zero' | 'lin_inter'
+  | 'quad_binom' | 'quad_factor' | 'quad_pq' | 'quad_vertex'
   | 'vol_units' | 'vol_cuboid' | 'vol_surface' | 'vol_cyl';
 
 export interface SrsCard {
@@ -237,9 +259,11 @@ export interface SaveState {
   ch01: ChapterProgress;
   ch01b: ChapterProgress;
   ch02: ChapterProgress;
+  ch02b: ChapterProgress;
   ch03: ChapterProgress;
   ch04: ChapterProgress;
   ch05: ChapterProgress;
+  ch05b: ChapterProgress;
   ch06: ChapterProgress;
   srs: SrsState;
   adaptive: AdaptiveState;

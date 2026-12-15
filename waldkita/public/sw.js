@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waldkita-fuchsbau-v11';
+const CACHE_NAME = 'waldkita-fuchsbau-v13';
 const PRECACHE = [
   './',
   './index.html',

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waldkita-fuchsbau-v11';
+const CACHE_NAME = 'waldkita-fuchsbau-v13';
 const PRECACHE = [
   './',
   './index.html',
@@ -15,8 +15,8 @@ const PRECACHE = [
   './assets/fest_page1.webp',
   './assets/fest_page2.webp',
   './assets/fest_page3.webp',
+  './assets/index-664VYBP5.js',
   './assets/index-BPBC-fhA.css',
-  './assets/index-ByG5hz6g.js',
 ];
 
 self.addEventListener('install', event => {

@@ -222,7 +222,7 @@ function startMockExamView(
           <label class="nb-field">
             <span>${escHtml(f.label)}${f.unit ? ` (${escHtml(f.unit)})` : ''}</span>
             <div class="nb-unit-row">
-              <input type="text" class="nb-input" id="mbaIn${i}" data-mba-f="${i}" value="${escHtml(String(answers[cur][i] ?? ''))}" placeholder="${escHtml(f.placeholder || '?')}" inputmode="decimal" autocomplete="off">
+              <input type="text" class="nb-input" id="mbaIn${i}" data-mba-f="${i}" value="${escHtml(String(answers[cur][i] ?? ''))}" placeholder="${escHtml(f.placeholder || '?')}" inputmode="${f.allowNegative ? 'text' : 'decimal'}" autocomplete="off">
               ${f.unit ? `<span class="nb-unit">${escHtml(f.unit)}</span>` : ''}
             </div>
           </label>

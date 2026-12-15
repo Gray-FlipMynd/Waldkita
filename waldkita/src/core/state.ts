@@ -33,9 +33,11 @@ export function createDefaultState(): SaveState {
     ch01: createEmptyChapter(),
     ch01b: createEmptyChapter(),
     ch02: createEmptyChapter(),
+    ch02b: createEmptyChapter(),
     ch03: createEmptyChapter(),
     ch04: createEmptyChapter(),
     ch05: createEmptyChapter(),
+    ch05b: createEmptyChapter(),
     ch06: createEmptyChapter(),
     srs: createDefaultSrsState(),
     adaptive: createDefaultAdaptiveState(),
@@ -101,9 +103,11 @@ export function loadState(): SaveState {
       activeChapter:
         parsed.activeChapter === 'ch01b' ||
         parsed.activeChapter === 'ch02' ||
+        parsed.activeChapter === 'ch02b' ||
         parsed.activeChapter === 'ch03' ||
         parsed.activeChapter === 'ch04' ||
         parsed.activeChapter === 'ch05' ||
+        parsed.activeChapter === 'ch05b' ||
         parsed.activeChapter === 'ch06'
           ? parsed.activeChapter
           : 'ch01',
@@ -114,9 +118,11 @@ export function loadState(): SaveState {
       ch01: mergeChapter(base.ch01, parsed.ch01),
       ch01b: mergeChapter(base.ch01b, parsed.ch01b),
       ch02: mergeChapter(base.ch02, parsed.ch02),
+      ch02b: mergeChapter(base.ch02b, parsed.ch02b),
       ch03: mergeChapter(base.ch03, parsed.ch03),
       ch04: mergeChapter(base.ch04, parsed.ch04),
       ch05: mergeChapter(base.ch05, parsed.ch05),
+      ch05b: mergeChapter(base.ch05b, parsed.ch05b),
       ch06: mergeChapter(base.ch06, parsed.ch06),
       srs: mergeSrs(parsed.srs),
       adaptive: mergeAdaptive(parsed.adaptive),

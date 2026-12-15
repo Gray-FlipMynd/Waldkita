@@ -30,7 +30,7 @@ export const MOCK_CHAPTERS: readonly MockExamChapterInfo[] = [
   { group: 2, ico: '📐', shortTitle: 'Geometrie', title: 'Kap. 2 · Geometrie & Maßstab' },
   { group: 3, ico: '🪧', shortTitle: 'Prozent', title: 'Kap. 3 · Prozent & Dreisatz' },
   { group: 4, ico: '📊', shortTitle: 'Statistik', title: 'Kap. 4 · Statistik & Zufall' },
-  { group: 5, ico: '📈', shortTitle: 'Funktionen', title: 'Kap. 5 · Lineare Funktionen' },
+  { group: 5, ico: '📈', shortTitle: 'Funktionen', title: 'Kap. 5 · Lineare & Quadr. Funktionen' },
   { group: 6, ico: '💧', shortTitle: 'Volumen', title: 'Kap. 6 · Volumen & Körper' }
 ];
 
@@ -95,8 +95,8 @@ export function buildMockExam(mode: MockExamMode, attemptIndex: number = 0): Moc
   for (const ch of MOCK_CHAPTERS) {
     const pool = SKILLS_BY_GROUP[ch.group];
     for (let slot = 0; slot < perChapter; slot++) {
-      // Spread selection across all 4 skills in each chapter across successive runs
-      const skillOffset = (seed * perChapter + slot * 2 + (ch.group % 2)) % pool.length;
+      // Spread selection cleanly across all skills in each chapter across successive runs
+      const skillOffset = (seed * perChapter + slot + (ch.group % 2)) % pool.length;
       const skillId = pool[skillOffset];
       const variantIndex = (seed + slot * 3 + ch.group) % 6;
       const task = generateRecallVariant(skillId, variantIndex);

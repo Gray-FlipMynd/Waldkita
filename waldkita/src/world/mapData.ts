@@ -137,7 +137,7 @@ export const WORLD_ZONES: WorldZone[] = [
     face: 1,
     flip: false,
     crop: { x: 1030, y: 80, w: 430, h: 340 },
-    teaser: 'Hoch oben in der alten Eiche richten wir gemeinsam das neue Baumhaus-Atelier ein – mit Flächen, Umfang, Dreiecken und Maßstab!'
+    teaser: 'Hoch oben in der alten Eiche bauen wir das Baumhaus- & Formen-Atelier auf – mit allen MBA-Flächen (Rechteck, Quadrat, Dreieck, Parallelogramm, Trapez, Drache, Raute, Kreis) und Maßstab!'
   },
   {
     id: 'morgenkreis',
@@ -160,14 +160,14 @@ export const WORLD_ZONES: WorldZone[] = [
     ico: '🪵',
     chapterId: 'ch05',
     chapterLabel: 'Kapitel 5 · Aktiv',
-    topic: 'Lineare Funktionen & Steigung',
+    topic: 'Lineare & quadratische Funktionen',
     active: true,
     hit: { x: 1225, y: 615, w: 265, h: 185 },
     stand: { x: 1196, y: 716 },
     face: 1,
     flip: false,
     crop: { x: 1180, y: 575, w: 370, h: 270 },
-    teaser: 'Unter der hellen Birke warten Werkbank, Holzstämme und Werkzeugkiste! Hier planst du Wertetabellen, Rampen-Steigungen und unsere Waldkita-Seilbahn.'
+    teaser: 'Unter der hellen Birke warten Werkbank, Holzstämme und Werkzeugkiste! Hier planst du lineare Steigungen & Seilbahn (5A) sowie Binomische Formeln, p-q-Formel, Parabelbogen & Zapfen-Zielwurf (5B).'
   },
   {
     id: 'waldrand',

@@ -598,10 +598,11 @@ export class WorldEngine {
     }
   }
 
-  /** Render the 5 progressive watercolor Baumhaus-Atelier upgrades right on the grand oak treehouse! */
+  /** Render the progressive watercolor Baumhaus-Atelier (2A & 2B) upgrades right on the grand oak treehouse! */
   private drawTreehouseProps(ctx: CanvasRenderingContext2D, t: number): void {
     const stage = this.st.ch02.clearingStage;
-    if (stage < 1) return;
+    const bStage = this.st.ch02b.clearingStage;
+    if (stage < 1 && bStage < 1) return;
     const windOn = this.isWindActive();
 
     // Stage 1+: Cozy patchwork reading rug & 3 round cushions beside the oak ladder
@@ -661,6 +662,220 @@ export class WorldEngine {
       ctx.beginPath();
       ctx.arc(0, -18, 66, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
+    }
+
+    // Chapter 2B Stage 1+: Colorful geometric shape pennants strung across the upper oak branch!
+    if (bStage >= 1) {
+      ctx.save();
+      const sway = windOn ? Math.sin(t * 2.5 + 0.4) * 2.2 : 0;
+      ctx.strokeStyle = 'rgba(92, 62, 34, 0.78)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(1118, 224);
+      ctx.quadraticCurveTo(1238, 208 + sway, 1362, 220);
+      ctx.stroke();
+
+      const shapes = 6;
+      const palette = ['#d86c44', '#eab34b', '#568d65', '#4c7e95', '#c86a76', '#e09f3e'];
+      for (let i = 1; i <= shapes; i++) {
+        const u = i / (shapes + 1);
+        const sx = (1 - u) * (1 - u) * 1118 + 2 * (1 - u) * u * 1238 + u * u * 1362;
+        const sy = (1 - u) * (1 - u) * 224 + 2 * (1 - u) * u * (208 + sway) + u * u * 220;
+        const flutter = windOn ? Math.sin(t * 3.6 + i * 0.9) * 0.09 : 0;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(flutter);
+        ctx.fillStyle = palette[i - 1];
+        ctx.strokeStyle = 'rgba(66, 44, 24, 0.65)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        if (i % 3 === 1) {
+          // Square
+          ctx.rect(-5, 2, 10, 10);
+        } else if (i % 3 === 2) {
+          // Parallelogram
+          ctx.moveTo(-4, 2);
+          ctx.lineTo(7, 2);
+          ctx.lineTo(4, 12);
+          ctx.lineTo(-7, 12);
+          ctx.closePath();
+        } else {
+          // Rhombus
+          ctx.moveTo(0, 1);
+          ctx.lineTo(6, 7);
+          ctx.lineTo(0, 14);
+          ctx.lineTo(-6, 7);
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // Chapter 2B Stage 2+: Warm wooden trapezoid canopy protecting the treehouse book crate!
+    if (bStage >= 2) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(42, 28, 16, 0.22)';
+      ctx.beginPath();
+      ctx.moveTo(1337, 270);
+      ctx.lineTo(1395, 270);
+      ctx.lineTo(1414, 294);
+      ctx.lineTo(1318, 294);
+      ctx.closePath();
+      ctx.fill();
+
+      const grad = ctx.createLinearGradient(1320, 266, 1412, 292);
+      grad.addColorStop(0, '#c88c4b');
+      grad.addColorStop(0.5, '#b6783b');
+      grad.addColorStop(1, '#985f2b');
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = '#5b3c1f';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(1338, 266);
+      ctx.lineTo(1394, 266);
+      ctx.lineTo(1412, 290);
+      ctx.lineTo(1320, 290);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Subtle wooden plank lines inside the trapezoid canopy
+      ctx.strokeStyle = 'rgba(91, 60, 31, 0.45)';
+      ctx.lineWidth = 1.1;
+      for (const u of [0.25, 0.5, 0.75]) {
+        const tx = 1338 + (1394 - 1338) * u;
+        const bx = 1320 + (1412 - 1320) * u;
+        ctx.beginPath();
+        ctx.moveTo(tx, 266);
+        ctx.lineTo(bx, 290);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Chapter 2B Stage 3+: Fluttering diamond Waldkita kite in sky + swaying rhombus felt banner on oak rail!
+    if (bStage >= 3) {
+      // Swaying rhombus felt banner along the left treehouse deck
+      ctx.save();
+      ctx.translate(1198, 274);
+      ctx.rotate(windOn ? Math.sin(t * 2.2 + 0.6) * 0.045 : 0);
+      ctx.strokeStyle = '#5b3c1f';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-11, 0);
+      ctx.lineTo(11, 0);
+      ctx.stroke();
+      ctx.fillStyle = '#cf6544';
+      ctx.strokeStyle = '#5b3c1f';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 2);
+      ctx.lineTo(13, 18);
+      ctx.lineTo(0, 34);
+      ctx.lineTo(-13, 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f2c15a';
+      ctx.beginPath();
+      ctx.moveTo(0, 9);
+      ctx.lineTo(7, 18);
+      ctx.lineTo(0, 27);
+      ctx.lineTo(-7, 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      const bobX = windOn ? Math.sin(t * 1.8) * 6 : 0;
+      const bobY = windOn ? Math.cos(t * 2.3) * 4 : 0;
+      const kx = 1352 + bobX;
+      const ky = 124 + bobY;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(108, 82, 52, 0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(1332, 260);
+      ctx.quadraticCurveTo(1330, 194, kx, ky + 16);
+      ctx.stroke();
+
+      // Tail ribbon with little bows
+      ctx.strokeStyle = '#7e5630';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(kx, ky + 22);
+      const tailSway = windOn ? Math.sin(t * 4.2) * 8 : 3;
+      ctx.quadraticCurveTo(kx - 10 + tailSway, ky + 40, kx - 14 - tailSway * 0.5, ky + 58);
+      ctx.stroke();
+      ctx.fillStyle = '#e58e4c';
+      ctx.beginPath();
+      ctx.arc(kx - 6 + tailSway * 0.4, ky + 38, 3.2, 0, Math.PI * 2);
+      ctx.arc(kx - 12 - tailSway * 0.3, ky + 52, 3.0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Kite diamond body
+      ctx.translate(kx, ky);
+      ctx.rotate(windOn ? 0.14 + Math.sin(t * 2.1) * 0.08 : 0.14);
+      const top = -20;
+      const bot = 22;
+      const side = 15;
+      ctx.fillStyle = '#e8b64d';
+      ctx.beginPath();
+      ctx.moveTo(0, top); ctx.lineTo(side, 0); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#d46642';
+      ctx.beginPath();
+      ctx.moveTo(0, top); ctx.lineTo(-side, 0); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#528e64';
+      ctx.beginPath();
+      ctx.moveTo(-side, 0); ctx.lineTo(0, bot); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#4c819b';
+      ctx.beginPath();
+      ctx.moveTo(side, 0); ctx.lineTo(0, bot); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = '#4a321b';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(0, top); ctx.lineTo(side, 0); ctx.lineTo(0, bot); ctx.lineTo(-side, 0); ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, top); ctx.lineTo(0, bot);
+      ctx.moveTo(-side, 0); ctx.lineTo(side, 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Chapter 2B Stage 4: Glowing circular flower & lantern wreath on the oak deck!
+    if (bStage >= 4) {
+      const wx = 1106;
+      const wy = 286;
+      const pulse = 0.78 + Math.sin(t * 2.8 + 0.5) * 0.22;
+      ctx.save();
+      ctx.translate(wx, wy);
+      const glow = ctx.createRadialGradient(0, 0, 3, 0, 0, 28);
+      glow.addColorStop(0, `rgba(255, 224, 130, ${0.46 * pulse})`);
+      glow.addColorStop(1, 'rgba(255, 210, 96, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#3f6f4c';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 12, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const petals = ['#f3b54a', '#e06e58', '#fff4cc', '#f3b54a', '#e06e58', '#fff4cc'];
+      for (let i = 0; i < 6; i++) {
+        const ang = (i * Math.PI) / 3 + (windOn ? Math.sin(t * 1.4) * 0.04 : 0);
+        ctx.fillStyle = petals[i];
+        ctx.beginPath();
+        ctx.arc(Math.cos(ang) * 12, Math.sin(ang) * 12, 3.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
   }
@@ -832,10 +1047,11 @@ export class WorldEngine {
     }
   }
 
-  /** Draw progressive Chapter 5 (Holz-Werkstatt) props, oak-to-birch zipline, and glowing lanterns. */
+  /** Draw progressive Chapter 5A & 5B (Holz- & Parabel-Werkstatt) props, zipline, parabola arch, and lanterns. */
   private drawWerkstattProps(ctx: CanvasRenderingContext2D, t: number): void {
     const stage = this.st.ch05?.clearingStage ?? 0;
-    if (stage <= 0) return;
+    const bStage = this.st.ch05b?.clearingStage ?? 0;
+    if (stage <= 0 && bStage <= 0) return;
 
     // 1. Vogelhaus-Pfosten neben der Werkbank
     if (stage >= 1) {
@@ -855,6 +1071,189 @@ export class WorldEngine {
     // 4. Sortiertes Balken- & Brettergestell rechts neben der Werkstatt
     if (stage >= 4) {
       this.drawRectSprite(ctx, this.ch05PropsImg, CH05_PROP_RECTS.timber_rack, 1450, 744, 72);
+    }
+
+    // Chapter 5B Stage 1+: Gerahmtes 4-teiliges (a + b)²-Holzmosaikbrett vor der Werkbank
+    if (bStage >= 1) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(38, 48, 30, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(1306, 758, 17, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Holzrahmen
+      ctx.fillStyle = '#8b5a2b';
+      ctx.strokeStyle = '#4a2e16';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(1290, 728, 32, 30, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      // a² (grün), ab + ab (gold), b² (terrakotta)
+      ctx.fillStyle = '#568d65';
+      ctx.fillRect(1293, 731, 16, 15);
+      ctx.fillStyle = '#e7b952';
+      ctx.fillRect(1310, 731, 9, 15);
+      ctx.fillRect(1293, 747, 16, 8);
+      ctx.fillStyle = '#d4694a';
+      ctx.fillRect(1310, 747, 9, 8);
+      ctx.strokeStyle = '#5c3c1e';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(1293, 731, 26, 24);
+      ctx.restore();
+    }
+
+    // Chapter 5B Stage 2+: Kleine Holz-Rechentafel mit Parabel & Scheitelpunkt
+    if (bStage >= 2) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(38, 48, 30, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(1358, 770, 18, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Holzbeine
+      ctx.strokeStyle = '#6b4228';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(1346, 756);
+      ctx.lineTo(1342, 770);
+      ctx.moveTo(1370, 756);
+      ctx.lineTo(1374, 770);
+      ctx.stroke();
+
+      // Tafel-Rahmen & Schieferfläche
+      ctx.fillStyle = '#8b5a2b';
+      ctx.strokeStyle = '#4a2e16';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(1340, 728, 36, 28, 3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#2d4638';
+      ctx.fillRect(1343, 731, 30, 22);
+
+      // Kreide-Parabel + Scheitelpunkt
+      ctx.strokeStyle = '#f5eedc';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(1348, 749);
+      ctx.quadraticCurveTo(1358, 726, 1368, 749);
+      ctx.stroke();
+      ctx.fillStyle = '#f6c344';
+      ctx.beginPath();
+      ctx.arc(1358, 737.5, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Chapter 5B Stage 3+: Gebogener Birkenholz-Parabelbogen über dem Werkstatt-Eingang
+    const archX1 = 1288;
+    const archY1 = 636;
+    const archCtrlX = 1339;
+    const archCtrlY = 516;
+    const archX2 = 1390;
+    const archY2 = 636;
+    if (bStage >= 3) {
+      ctx.save();
+      // Pfosten-Sockel links und rechts
+      ctx.fillStyle = '#6b4228';
+      ctx.strokeStyle = '#3d2515';
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(archX1 - 3, archY1 - 4, 6, 10);
+      ctx.fillRect(archX2 - 3, archY2 - 4, 6, 10);
+
+      // Birkenholz-Bogen (weißlich mit dunklen Rinden-Strichen)
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#4f3a28';
+      ctx.lineWidth = 7.2;
+      ctx.beginPath();
+      ctx.moveTo(archX1, archY1);
+      ctx.quadraticCurveTo(archCtrlX, archCtrlY, archX2, archY2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#efe6d5';
+      ctx.lineWidth = 4.6;
+      ctx.beginPath();
+      ctx.moveTo(archX1, archY1);
+      ctx.quadraticCurveTo(archCtrlX, archCtrlY, archX2, archY2);
+      ctx.stroke();
+
+      // Kleine grüne Birkenblätter am Scheitel & an den Seiten
+      const leafSpots: Array<[number, number, number]> = [
+        [1308, 600, -0.5],
+        [1339, 574, 0.15],
+        [1370, 600, 0.55]
+      ];
+      for (const [lx, ly, rot] of leafSpots) {
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(rot);
+        ctx.fillStyle = '#5c9c64';
+        ctx.strokeStyle = '#2d5734';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, -4, 4.2, 2.5, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // Chapter 5B Stage 4: Hölzerner Zapfen-Zielkorb + warm leuchtende Lichter am Parabelbogen!
+    if (bStage >= 4) {
+      ctx.save();
+      // Zapfen-Zielkorb bei (1222, 706)
+      ctx.fillStyle = 'rgba(38, 48, 30, 0.24)';
+      ctx.beginPath();
+      ctx.ellipse(1222, 711, 14, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#c88d4e';
+      ctx.strokeStyle = '#5b391d';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(1210, 692);
+      ctx.lineTo(1234, 692);
+      ctx.lineTo(1230, 710);
+      ctx.lineTo(1214, 710);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Rand & Zapfen im Korb
+      ctx.fillStyle = '#784622';
+      for (const [px, py] of [[1218, 691], [1225, 690], [1222, 693]]) {
+        ctx.beginPath();
+        ctx.ellipse(px, py, 3.2, 4.4, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Warm glühende goldene Lichter entlang des Parabelbogens
+      const glowScale = this.st.daylight === 'evening' ? 1.25 : this.st.daylight === 'golden' ? 1.0 : 0.78;
+      for (let i = 1; i <= 5; i++) {
+        const u = i / 6;
+        const omt = 1 - u;
+        const bx = omt * omt * archX1 + 2 * omt * u * archCtrlX + u * u * archX2;
+        const by = omt * omt * archY1 + 2 * omt * u * archCtrlY + u * u * archY2;
+        const pulse = 0.8 + Math.sin(t * 3.0 + i * 1.1) * 0.2;
+        const grad = ctx.createRadialGradient(bx, by, 1.5, bx, by, 16 * glowScale);
+        grad.addColorStop(0, `rgba(255, 228, 128, ${0.58 * pulse * glowScale})`);
+        grad.addColorStop(1, 'rgba(255, 200, 72, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(bx, by, 16 * glowScale, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = i % 2 === 0 ? '#f6a84c' : '#ffe98a';
+        ctx.strokeStyle = '#5c3c1e';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(bx, by, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     // 5. Diagonale Seilbahn (Baumhaus-Eiche 1268,286 -> Birke 1494,520) mit Laufkatze & Lampions
@@ -1123,12 +1522,12 @@ export class WorldEngine {
     const targetCamX = this.panTarget && this.panTimer > 0
       ? this.panTarget.x
       : this.focusClearing
-        ? (this.st.activeChapter === 'ch02' ? 1200 : this.st.activeChapter === 'ch03' ? 410 : this.st.activeChapter === 'ch04' ? 295 : this.st.activeChapter === 'ch05' ? 1345 : this.st.activeChapter === 'ch06' ? 355 : LANDMARKS.picnicCenter.x - 68)
+        ? ((this.st.activeChapter === 'ch02' || this.st.activeChapter === 'ch02b') ? 1200 : this.st.activeChapter === 'ch03' ? 410 : this.st.activeChapter === 'ch04' ? 295 : (this.st.activeChapter === 'ch05' || this.st.activeChapter === 'ch05b') ? 1345 : this.st.activeChapter === 'ch06' ? 355 : LANDMARKS.picnicCenter.x - 68)
         : this.st.player.x + Math.min(95, vw * 0.14);
     const targetCamY = this.panTarget && this.panTimer > 0
       ? this.panTarget.y
       : this.focusClearing
-        ? (this.st.activeChapter === 'ch02' ? 320 : this.st.activeChapter === 'ch03' ? 340 : this.st.activeChapter === 'ch04' ? 500 : this.st.activeChapter === 'ch05' ? 690 : this.st.activeChapter === 'ch06' ? 720 : LANDMARKS.picnicCenter.y - 42)
+        ? ((this.st.activeChapter === 'ch02' || this.st.activeChapter === 'ch02b') ? 320 : this.st.activeChapter === 'ch03' ? 340 : this.st.activeChapter === 'ch04' ? 500 : (this.st.activeChapter === 'ch05' || this.st.activeChapter === 'ch05b') ? 690 : this.st.activeChapter === 'ch06' ? 720 : LANDMARKS.picnicCenter.y - 42)
         : this.st.player.y - 32;
 
     const lerp = Math.min(1, dt * (this.panTarget && this.panTimer > 0 ? 3.8 : 5.2));

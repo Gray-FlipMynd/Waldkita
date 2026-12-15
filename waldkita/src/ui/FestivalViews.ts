@@ -45,7 +45,7 @@ const STORY_PAGES: readonly StoryPage[] = [
     fallbackUrl: './assets/fest_page1.webp',
     chapterBadge: 'SEITE 1 VON 3 · DIE LICHTUNG ERWACHT',
     headline: 'Wenn die ersten Papierlampions glühen',
-    body: 'Langsam sinkt die Sonne hinter den hohen Eichen der Waldkita Fuchsbau. Zwischen dem frisch gebackenen Duft am Bauwagen und dem luftigen Baumhaus-Atelier spannen Lio, Mia und du die letzten Lichterketten. Sogar der kleine Fuchs hilft mit – und hält stolz ein Stück Schnur zwischen den Pfoten.',
+    body: 'Langsam sinkt die Sonne hinter den hohen Eichen der Waldkita Fuchsbau. Zwischen dem frisch gebackenen Duft am Bauwagen und dem luftigen Baumhaus-Atelier mit schwebendem Winddrachen und Blütenkranz spannen Lio, Mia und du die letzten Lichterketten. Sogar der kleine Fuchs hilft mit – und hält stolz ein Stück Schnur zwischen den Pfoten.',
     quote: '„Schau mal – vom Bauwagen bis zur Holz-Werkstatt leuchtet heute jeder einzelne Weg, den wir ausgerechnet haben!“'
   },
   {
@@ -54,7 +54,7 @@ const STORY_PAGES: readonly StoryPage[] = [
     chapterBadge: 'SEITE 2 VON 3 · DIE GROSSE FESTTAFEL',
     headline: 'Apfelkuchen, Beeren-Punsch & Waldtee am Feuer',
     body: 'Unter dem selbst gespannten Sonnensegel biegen sich die Tische: perfekt geteilte Apfelkuchen aus der Backstube, fair berechnete Basar-Körbe, dampfender Waldtee über dem Morgenkreis-Feuer und funkelnde Lampions. Aus lauter einzelnen Mathe-Rätseln ist eine ganze lebendige Welt geworden.',
-    quote: '„Jeder Bruch, jeder Winkel, jeder Prozent-Trick und jede Gerade steckt heute Abend in diesem Fest!“'
+    quote: '„Jeder Bruch, jeder Winkel, jeder Prozent-Trick, jede Gerade und jeder Parabel-Bogen steckt heute Abend in diesem Fest!“'
   },
   {
     assetKey: 'fest_page3',

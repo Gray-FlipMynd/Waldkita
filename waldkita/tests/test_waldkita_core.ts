@@ -11,9 +11,11 @@ import {
 import { CH01_TASKS, makeOriginalFollowUp } from '../src/chapters/ch01_bauwagen';
 import { CH01B_TASKS, makeCh01bFollowUp } from '../src/chapters/ch01b_rezeptbuch';
 import { CH02_TASKS, makeCh02FollowUp } from '../src/chapters/ch02_baumhaus';
+import { CH02B_TASKS, makeCh02bFollowUp } from '../src/chapters/ch02b_formen';
 import { CH03_TASKS, makeCh03FollowUp } from '../src/chapters/ch03_waldrand';
 import { CH04_TASKS, makeCh04FollowUp } from '../src/chapters/ch04_morgenkreis';
 import { CH05_TASKS, makeCh05FollowUp } from '../src/chapters/ch05_werkstatt';
+import { CH05B_TASKS, makeCh05bFollowUp } from '../src/chapters/ch05b_parabeln';
 import { CH06_TASKS, makeCh06FollowUp } from '../src/chapters/ch06_quelle';
 import { evaluateFractionInput, evaluateNumberInput } from '../src/core/mathEval';
 import { getFestStamps, getRecommendedNext } from '../src/core/progression';
@@ -24,7 +26,8 @@ import {
   generateRecallVariant,
   getDueCards,
   recordChapterOutcome,
-  reviewMemoryCard
+  reviewMemoryCard,
+  syncCardsFromCompletedChapters
 } from '../src/core/srs';
 import {
   buildMockExam,
@@ -53,21 +56,25 @@ for (const hasTable of [false, true]) {
 }
 console.log('✅ 1/6 All 72 station-to-station routes (36 empty + 36 with picnic table) PASSED!');
 
-// 2. Verify all 111 original MBA tasks (22 Ch1A + 9 Ch1B + 16 Ch2 + 16 Ch3 + 16 Ch4 + 16 Ch5 + 16 Ch6) + 26 follow-ups pass strict evaluation & contain ZERO placeholder spoilers!
+// 2. Verify all 141 MBA tasks (22 Ch1A + 9 Ch1B + 16 Ch2A + 14 Ch2B + 16 Ch3 + 16 Ch4 + 16 Ch5A + 16 Ch5B + 16 Ch6) + 35 follow-ups pass strict evaluation & contain ZERO placeholder spoilers!
 assert.equal(CH01_TASKS.length, 22, 'Expected 22 original MBA tasks in Chapter 1A');
 assert.equal(CH01B_TASKS.length, 9, 'Expected 9 original MBA tasks in Chapter 1B (× & ÷)');
-assert.equal(CH02_TASKS.length, 16, 'Expected 16 original MBA tasks in Chapter 2 (Geometry)');
+assert.equal(CH02_TASKS.length, 16, 'Expected 16 original MBA tasks in Chapter 2A (Geometry)');
+assert.equal(CH02B_TASKS.length, 14, 'Expected 14 original MBA tasks in Chapter 2B (All Plane Shapes)');
 assert.equal(CH03_TASKS.length, 16, 'Expected 16 original MBA tasks in Chapter 3 (Percent & Dreisatz)');
 assert.equal(CH04_TASKS.length, 16, 'Expected 16 original MBA tasks in Chapter 4 (Statistics & Probability)');
-assert.equal(CH05_TASKS.length, 16, 'Expected 16 original MBA tasks in Chapter 5 (Linear Functions)');
+assert.equal(CH05_TASKS.length, 16, 'Expected 16 original MBA tasks in Chapter 5A (Linear Functions)');
+assert.equal(CH05B_TASKS.length, 16, 'Expected 16 original MBA tasks in Chapter 5B (Quadratic Functions)');
 assert.equal(CH06_TASKS.length, 16, 'Expected 16 original MBA tasks in Chapter 6 (Volume & Solids)');
 const allTasks = [
   ...CH01_TASKS,
   ...CH01B_TASKS,
   ...CH02_TASKS,
+  ...CH02B_TASKS,
   ...CH03_TASKS,
   ...CH04_TASKS,
   ...CH05_TASKS,
+  ...CH05B_TASKS,
   ...CH06_TASKS,
   makeOriginalFollowUp('reduce', 't1', 1),
   makeOriginalFollowUp('mixed', 't2', 3),
@@ -79,6 +86,11 @@ const allTasks = [
   makeCh02FollowUp('compound', 't8', 2),
   makeCh02FollowUp('triangle', 't9', 3),
   makeCh02FollowUp('scale', 't10', 4),
+  makeCh02bFollowUp('square', 't27', 1),
+  makeCh02bFollowUp('para', 't28', 1),
+  makeCh02bFollowUp('trapez', 't29', 2),
+  makeCh02bFollowUp('kite_rhombus', 't30', 3),
+  makeCh02bFollowUp('circle', 't31', 4),
   makeCh03FollowUp('pct_conv', 't11', 1),
   makeCh03FollowUp('pct_val', 't12', 2),
   makeCh03FollowUp('rabatt', 't13', 3),
@@ -91,6 +103,10 @@ const allTasks = [
   makeCh05FollowUp('slope_b', 't20', 2),
   makeCh05FollowUp('two_points', 't21', 3),
   makeCh05FollowUp('intersect', 't22', 4),
+  makeCh05bFollowUp('binom', 't22b', 1),
+  makeCh05bFollowUp('pq_formula', 't22c', 2),
+  makeCh05bFollowUp('vertex_form', 't22d', 3),
+  makeCh05bFollowUp('quad_app', 't22e', 4),
   makeCh06FollowUp('vol_units', 't23', 1),
   makeCh06FollowUp('vol_cuboid', 't24', 2),
   makeCh06FollowUp('vol_surface', 't25', 3),
@@ -130,7 +146,7 @@ const okFrac = evaluateFractionInput('3/4', '3/4', true);
 assert.equal(okFrac.ok, true);
 assert.equal(evaluateFractionInput('2', '2', true).ok, true, 'Whole number result should be accepted in fraction field');
 assert.equal(evaluateFractionInput('4/2', '2', true).status, 'unreduced', 'Unreduced 4/2 for whole number 2 should coach ggT');
-console.log('✅ 2/6 All 111 MBA tasks (1A+1B+2+3+4+5+6) + 26 follow-ups + zero-spoiler placeholders + negative & ggT checks PASSED!');
+console.log('✅ 2/6 All 141 MBA tasks (1A+1B+2A+2B+3+4+5A+5B+6) + 35 follow-ups + zero-spoiler placeholders + negative & ggT checks PASSED!');
 
 // 4. Verify dist-waldkita/sw.js precaches all 12 WebP assets + hashed Vite JS/CSS
 const distDir = path.resolve(process.cwd(), 'dist-waldkita');
@@ -164,6 +180,11 @@ assert.equal(getRecommendedNext(st)?.waitingKid?.kind, 'mia');
 assert.equal(getFestStamps(st).earned, 1);
 
 st.ch02.step = CH02_TASKS.length + 1;
+assert.equal(getRecommendedNext(st)?.chapterId, 'ch02b');
+assert.equal(getRecommendedNext(st)?.waitingKid?.kind, 'mia');
+assert.equal(getFestStamps(st).earned, 1);
+
+st.ch02b.step = CH02B_TASKS.length + 1;
 assert.equal(getRecommendedNext(st)?.chapterId, 'ch03');
 assert.equal(getRecommendedNext(st)?.waitingKid?.kind, 'ben');
 assert.equal(getFestStamps(st).earned, 2);
@@ -179,6 +200,11 @@ assert.equal(getRecommendedNext(st)?.waitingKid?.kind, 'ben');
 assert.equal(getFestStamps(st).earned, 4);
 
 st.ch05.step = CH05_TASKS.length + 1;
+assert.equal(getRecommendedNext(st)?.chapterId, 'ch05b');
+assert.equal(getRecommendedNext(st)?.waitingKid?.kind, 'ben');
+assert.equal(getFestStamps(st).earned, 4);
+
+st.ch05b.step = CH05B_TASKS.length + 1;
 assert.equal(getRecommendedNext(st)?.chapterId, 'ch06');
 assert.equal(getRecommendedNext(st)?.waitingKid?.kind, 'mia');
 assert.equal(getFestStamps(st).earned, 5);
@@ -186,10 +212,10 @@ assert.equal(getFestStamps(st).earned, 5);
 st.ch06.step = CH06_TASKS.length + 1;
 assert.equal(getRecommendedNext(st), null);
 assert.equal(getFestStamps(st).earned, 6);
-console.log('✅ 4/6 Seamless Festwoche progression (1A→1B→2→3→4→5→6) + waiting kids + 6-stamp card PASSED!');
+console.log('✅ 4/6 Seamless Festwoche progression (1A→1B→2A→2B→3→4→5A→5B→6) + waiting kids + 6-stamp card PASSED!');
 
-// 6. Verify Spaced Repetition (Erinnerungskarten): 24 skills x 6 seeds = 144 fresh variants + anti-exploit + forgetting curve
-assert.equal(SRS_SKILLS.length, 24, 'Expected 24 MBA skills in SRS engine');
+// 6. Verify Spaced Repetition (Erinnerungskarten): 34 skills x 6 seeds = 204 fresh variants + anti-exploit + forgetting curve
+assert.equal(SRS_SKILLS.length, 34, 'Expected 34 MBA skills in SRS engine');
 let variantCount = 0;
 for (const sk of SRS_SKILLS) {
   for (let seed = 0; seed < 6; seed++) {
@@ -209,10 +235,26 @@ for (const sk of SRS_SKILLS) {
     variantCount++;
   }
 }
-assert.equal(variantCount, 144);
+assert.equal(variantCount, 204);
 
 const srsSt = createDefaultState();
 const t0 = 1_700_000_000_000;
+const syncSt = createDefaultState();
+syncSt.ch02.completedAt = t0;
+syncCardsFromCompletedChapters(syncSt, t0);
+assert.equal(Object.keys(syncSt.srs.cards).length, 4, 'Completing ch02 alone must sync only the 4 2A skills');
+syncSt.ch02b.completedAt = t0;
+syncCardsFromCompletedChapters(syncSt, t0);
+assert.equal(Object.keys(syncSt.srs.cards).length, 10, 'Completing ch02b must sync the remaining 6 2B skills (10 total)');
+
+const syncSt5 = createDefaultState();
+syncSt5.ch05.completedAt = t0;
+syncCardsFromCompletedChapters(syncSt5, t0);
+assert.equal(Object.keys(syncSt5.srs.cards).length, 4, 'Completing ch05 (5A) must sync only the 4 linear function skills');
+syncSt5.ch05b.completedAt = t0;
+syncCardsFromCompletedChapters(syncSt5, t0);
+assert.equal(Object.keys(syncSt5.srs.cards).length, 8, 'Completing ch05b (5B) must sync the 4 quadratic function skills (8 total)');
+
 const c1 = recordChapterOutcome(srsSt, 'lin_zero', true, t0); // friction -> 1 day
 assert.equal(c1.intervalDays, 1);
 assert.equal(c1.dueAt, t0 + DAY_MS);
@@ -248,7 +290,7 @@ const freshReady = computeExamReadiness(srsSt, t1 + 24 * DAY_MS + 4000).activeFr
 const staleReady = computeExamReadiness(srsSt, t1 + 70 * DAY_MS).activeFreshnessPct;
 assert.ok(freshReady > staleReady, `Expected forgetting curve decay (${freshReady}% > ${staleReady}%)`);
 
-console.log('✅ 5/7 Spaced Repetition (144 fresh recall variants + anti-exploit + 1→3→7→14→30d ladder + forgetting curve) PASSED!');
+console.log('✅ 5/7 Spaced Repetition (180 fresh recall variants + ch02/ch02b sync + anti-exploit + 1→3→7→14→30d ladder + forgetting curve) PASSED!');
 
 // 7. Verify Mini-MBA Mock Exam (quick6 + full12, rotation, zero spoilers, grade scale, SRS sync & TXT/CSV export)
 assert.equal(computeMbaGrade(95).grade, 1);
@@ -271,6 +313,16 @@ for (let g = 1; g <= 6; g++) {
   assert.notEqual(groupItems[0].skillId, groupItems[1].skillId, `full12 chapter ${g} must pick 2 distinct skills`);
 }
 assert.notEqual(fullExamA[0].task.prompt, fullExamB[0].task.prompt, 'Consecutive mock exams must rotate prompts/numbers');
+const coveredGeoSkills = new Set<string>();
+for (let s = 0; s < 5; s++) {
+  buildMockExam('full12', s).filter(x => x.chapterGroup === 2).forEach(x => coveredGeoSkills.add(x.skillId));
+}
+assert.equal(coveredGeoSkills.size, 10, '5 runs of full12 must cover all 10 Group 2 geometry skills');
+const coveredFuncSkills = new Set<string>();
+for (let s = 0; s < 4; s++) {
+  buildMockExam('full12', s).filter(x => x.chapterGroup === 5).forEach(x => coveredFuncSkills.add(x.skillId));
+}
+assert.equal(coveredFuncSkills.size, 8, '4 runs of full12 must cover all 8 Group 5 linear & quadratic skills');
 
 // Grade a full12 exam with 10 correct & 2 intentionally wrong answers
 const examSt = createDefaultState();
@@ -311,9 +363,11 @@ assert.equal(isFestivalUnlocked(examSt), false, 'Festival must stay locked with 
 examSt.ch01.step = CH01_TASKS.length + 1;
 examSt.ch01b.step = CH01B_TASKS.length + 1;
 examSt.ch02.step = CH02_TASKS.length + 1;
+examSt.ch02b.step = CH02B_TASKS.length + 1;
 examSt.ch03.step = CH03_TASKS.length + 1;
 examSt.ch04.step = CH04_TASKS.length + 1;
 examSt.ch05.step = CH05_TASKS.length + 1;
+examSt.ch05b.step = CH05B_TASKS.length + 1;
 examSt.ch06.step = CH06_TASKS.length + 1;
 assert.equal(isFestivalUnlocked(examSt), true, 'Festival must unlock with 6/6 stamps + passed Mini-MBA');
 const fStat = getFestivalStatus(examSt);

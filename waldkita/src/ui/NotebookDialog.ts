@@ -2,9 +2,11 @@ import type { AwningTheme, ChapterId, DaylightMode, PacingMode, SaveState, SrsSk
 import { CH01_PHASES, CH01_TASKS, CLEARING_STAGES, EXAM_START_INDEX, makeOriginalFollowUp } from '../chapters/ch01_bauwagen';
 import { CH01B_EXAM_START, CH01B_PHASES, CH01B_STAGES, CH01B_TASKS, makeCh01bFollowUp } from '../chapters/ch01b_rezeptbuch';
 import { CH02_EXAM_START, CH02_PHASES, CH02_STAGES, CH02_TASKS, makeCh02FollowUp } from '../chapters/ch02_baumhaus';
+import { CH02B_EXAM_START, CH02B_PHASES, CH02B_STAGES, CH02B_TASKS, makeCh02bFollowUp } from '../chapters/ch02b_formen';
 import { CH03_EXAM_START, CH03_PHASES, CH03_STAGES, CH03_TASKS, makeCh03FollowUp } from '../chapters/ch03_waldrand';
 import { CH04_EXAM_START, CH04_PHASES, CH04_STAGES, CH04_TASKS, makeCh04FollowUp } from '../chapters/ch04_morgenkreis';
 import { CH05_EXAM_START, CH05_PHASES, CH05_STAGES, CH05_TASKS, makeCh05FollowUp } from '../chapters/ch05_werkstatt';
+import { CH05B_EXAM_START, CH05B_PHASES, CH05B_STAGES, CH05B_TASKS, makeCh05bFollowUp } from '../chapters/ch05b_parabeln';
 import { CH06_EXAM_START, CH06_PHASES, CH06_STAGES, CH06_TASKS, makeCh06FollowUp } from '../chapters/ch06_quelle';
 import { buildReinforcementTasks, chapterIdToGroup, getPacingProfile, recordAdaptiveOutcome } from '../core/adaptive';
 import { playSfx } from '../core/audio';
@@ -115,6 +117,19 @@ export class NotebookDialog {
         finaleStage: 5
       };
     }
+    if (id === 'ch05b') {
+      return {
+        id: 'ch05b' as ChapterId,
+        state: this.st.ch05b,
+        tasks: CH05B_TASKS,
+        phases: CH05B_PHASES,
+        stages: CH05B_STAGES,
+        examStart: CH05B_EXAM_START,
+        examTotal: CH05B_TASKS.length - CH05B_EXAM_START,
+        totalPhases: 5,
+        finaleStage: 4
+      };
+    }
     if (id === 'ch05') {
       return {
         id: 'ch05' as ChapterId,
@@ -152,6 +167,19 @@ export class NotebookDialog {
         examTotal: CH03_TASKS.length - CH03_EXAM_START,
         totalPhases: 5,
         finaleStage: 5
+      };
+    }
+    if (id === 'ch02b') {
+      return {
+        id: 'ch02b' as ChapterId,
+        state: this.st.ch02b,
+        tasks: CH02B_TASKS,
+        phases: CH02B_PHASES,
+        stages: CH02B_STAGES,
+        examStart: CH02B_EXAM_START,
+        examTotal: CH02B_TASKS.length - CH02B_EXAM_START,
+        totalPhases: 5,
+        finaleStage: 4
       };
     }
     if (id === 'ch02') {
@@ -474,6 +502,85 @@ export class NotebookDialog {
             <text x="133" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2617">${esc(v.baseLabel)}</text>
             <text x="168" y="66" text-anchor="end" font-size="12.5" font-weight="800" fill="#b84a27">${esc(v.heightLabel)}</text>
             ${v.slantLabel ? `<text x="214" y="62" text-anchor="start" font-size="11.5" font-weight="700" fill="#6b5034">${esc(v.slantLabel)}</text>` : ''}
+          </svg>
+        </div>
+      `;
+    }
+
+    if (v.type === 'square_blueprint') {
+      return `
+        <div class="nb-visual bridge-box">
+          <svg viewBox="0 0 280 132" class="geo-svg" aria-label="${esc(v.title)}">
+            <rect x="92" y="16" width="96" height="96" rx="4" fill="#dcecd9" stroke="#3c6f4d" stroke-width="2.5"/>
+            <rect x="92" y="100" width="11" height="12" fill="none" stroke="#3c6f4d" stroke-width="1.6"/>
+            <text x="140" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#234d30">${esc(v.title)}</text>
+            <text x="140" y="126" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2617">${esc(v.aLabel)}</text>
+            <text x="84" y="68" text-anchor="end" font-size="12.5" font-weight="800" fill="#3a2617">${esc(v.aLabel)}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    if (v.type === 'para_blueprint') {
+      return `
+        <div class="nb-visual bridge-box">
+          <svg viewBox="0 0 320 134" class="geo-svg" aria-label="Parallelogramm-Skizze">
+            <polygon points="48,104 222,104 266,24 92,24" fill="#dcecd9" stroke="#3c6f4d" stroke-width="2.5"/>
+            <line x1="92" y1="24" x2="92" y2="104" stroke="#c0522b" stroke-width="2.2" stroke-dasharray="5,4"/>
+            <rect x="92" y="92" width="12" height="12" fill="none" stroke="#c0522b" stroke-width="1.8"/>
+            <text x="135" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2617">${esc(v.baseLabel)}</text>
+            <text x="98" y="68" text-anchor="start" font-size="12.5" font-weight="800" fill="#b84a27">${esc(v.heightLabel)}</text>
+            <text x="252" y="68" text-anchor="start" font-size="11.5" font-weight="700" fill="#6b5034">${esc(v.slantLabel)}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    if (v.type === 'trapez_blueprint') {
+      return `
+        <div class="nb-visual bridge-box">
+          <svg viewBox="0 0 320 134" class="geo-svg" aria-label="Trapez-Skizze">
+            <polygon points="48,104 252,104 212,26 88,26" fill="#efe3c4" stroke="#6c4b2b" stroke-width="2.5"/>
+            <line x1="112" y1="26" x2="112" y2="104" stroke="#c0522b" stroke-width="2.2" stroke-dasharray="5,4"/>
+            <rect x="112" y="92" width="12" height="12" fill="none" stroke="#c0522b" stroke-width="1.8"/>
+            <text x="150" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2617">${esc(v.cLabel)}</text>
+            <text x="150" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2617">${esc(v.aLabel)}</text>
+            <text x="118" y="68" text-anchor="start" font-size="12.5" font-weight="800" fill="#b84a27">${esc(v.hLabel)}</text>
+            ${v.sideLabel ? `<text x="242" y="64" text-anchor="start" font-size="11.5" font-weight="700" fill="#6b5034">${esc(v.sideLabel)}</text>` : ''}
+          </svg>
+        </div>
+      `;
+    }
+
+    if (v.type === 'rhombus_blueprint') {
+      return `
+        <div class="nb-visual bridge-box">
+          <svg viewBox="0 0 320 134" class="geo-svg" aria-label="Rauten-Skizze">
+            <polygon points="160,16 244,66 160,116 76,66" fill="#dcecd9" stroke="#3c6f4d" stroke-width="2.5"/>
+            <line x1="160" y1="16" x2="160" y2="116" stroke="#c0522b" stroke-width="2" stroke-dasharray="5,4"/>
+            <line x1="76" y1="66" x2="244" y2="66" stroke="#c0522b" stroke-width="2" stroke-dasharray="5,4"/>
+            <rect x="160" y="54" width="11" height="12" fill="none" stroke="#c0522b" stroke-width="1.6"/>
+            <text x="166" y="42" text-anchor="start" font-size="11.5" font-weight="800" fill="#b84a27">${esc(v.fLabel)}</text>
+            <text x="114" y="60" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b84a27">${esc(v.eLabel)}</text>
+            <text x="218" y="34" text-anchor="start" font-size="12" font-weight="800" fill="#3a2617">${esc(v.aLabel)}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    if (v.type === 'circle_blueprint') {
+      const hasD = Boolean(v.dLabel);
+      return `
+        <div class="nb-visual bridge-box">
+          <svg viewBox="0 0 280 132" class="geo-svg" aria-label="Kreis-Skizze">
+            <circle cx="140" cy="66" r="46" fill="${v.mode === 'circumference' ? '#f9f2df' : '#dcecd9'}" stroke="#3c6f4d" stroke-width="3"/>
+            <circle cx="140" cy="66" r="3.2" fill="#c0522b"/>
+            ${hasD
+              ? `<line x1="94" y1="66" x2="186" y2="66" stroke="#c0522b" stroke-width="2.2" stroke-dasharray="5,4"/>
+                 <text x="140" y="57" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b84a27">${esc(v.dLabel!)}</text>`
+              : `<line x1="140" y1="66" x2="186" y2="66" stroke="#c0522b" stroke-width="2.2" stroke-dasharray="5,4"/>
+                 <text x="163" y="57" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b84a27">${esc(v.rLabel || 'r')}</text>`}
+            <text x="140" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b5034">Rechne mit π = 3,14</text>
           </svg>
         </div>
       `;
@@ -906,6 +1013,159 @@ export class NotebookDialog {
       `;
     }
 
+    if (v.type === 'binom_reverse') {
+      return `
+        <div class="nb-visual bridge-box">
+          <div class="pt-check-box">
+            <div class="pt-card">
+              <small>2. Binomische Formel rückwärts</small>
+              <strong>${esc(v.eqA)}</strong>
+            </div>
+            <div class="pt-card">
+              <small>3. Binomische Formel rückwärts</small>
+              <strong>${esc(v.eqB)}</strong>
+            </div>
+          </div>
+          <div class="wc-caption" style="margin-top:6px">Welche positive Zahl ergibt quadriert das Endglied (und doppelt genommen beim Mittelglied)?</div>
+        </div>
+      `;
+    }
+
+    if (v.type === 'factor_box') {
+      return `
+        <div class="nb-visual bridge-box func-machine">
+          <div class="fm-flow" style="margin-bottom:6px">
+            <span class="fm-node io">${esc(v.expr)}</span>
+            <span class="fm-arr">⟶ Ausklammern ⟶</span>
+            <span class="fm-node op">${esc(v.factored)}</span>
+          </div>
+          <div class="wc-caption">Satz vom Nullprodukt: Ein Produkt wird genau dann 0, wenn einer der Faktoren 0 ist!</div>
+        </div>
+      `;
+    }
+
+    if (v.type === 'pq_bridge') {
+      return `
+        <div class="nb-visual bridge-box func-machine">
+          <div class="fm-eq-pill" style="display:inline-block;margin-bottom:7px">${esc(v.eq)}</div>
+          <div class="fm-flow" style="margin-bottom:6px">
+            <span class="fm-node io">${esc(v.pLabel)}</span>
+            <span class="fm-node op">${esc(v.qLabel)}</span>
+            <span class="fm-node">x₁,₂ = −p/2 ± √((p/2)² − q)</span>
+          </div>
+          <div class="wc-caption">Achte genau auf die Vorzeichen bei −p/2 und unter der Wurzel!</div>
+        </div>
+      `;
+    }
+
+    if (v.type === 'pq_norm_box') {
+      return `
+        <div class="nb-visual bridge-box func-machine">
+          <div class="fm-flow" style="margin-bottom:6px">
+            <span class="fm-node io">${esc(v.rawEq)}</span>
+            <span class="fm-arr">÷ ${v.divisor} ⟶</span>
+            <span class="fm-node op">x² + p·x + q = 0</span>
+          </div>
+          <div class="wc-caption">Erst vor x² normieren! Danach entscheidet Diskriminante D = (p/2)² − q (2 / 1 / 0 Lösungen).</div>
+        </div>
+      `;
+    }
+
+    if (v.type === 'parabola_graph') {
+      const toX = (vx: number) => 38 + ((vx - v.xMin) / (v.xMax - v.xMin)) * 246;
+      const toY = (vy: number) => 132 - ((vy - v.yMin) / (v.yMax - v.yMin)) * 114;
+      let grid = '';
+      for (let gx = Math.ceil(v.xMin); gx <= Math.floor(v.xMax); gx++) {
+        const px = toX(gx).toFixed(1);
+        grid += `<line x1="${px}" y1="18" x2="${px}" y2="132" stroke="#e6d6b5" stroke-width="1"/>`;
+        grid += `<text x="${px}" y="145" text-anchor="middle" font-size="10" font-weight="800" fill="#6b4e2e">${gx}</text>`;
+      }
+      for (let gy = Math.ceil(v.yMin); gy <= Math.floor(v.yMax); gy++) {
+        const py = toY(gy).toFixed(1);
+        grid += `<line x1="38" y1="${py}" x2="284" y2="${py}" stroke="#e6d6b5" stroke-width="1"/>`;
+        grid += `<text x="31" y="${(Number(py) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" font-weight="800" fill="#6b4e2e">${gy}</text>`;
+      }
+      const pts: string[] = [];
+      for (let k = 0; k <= 40; k++) {
+        const vx = v.xMin + (k / 40) * (v.xMax - v.xMin);
+        const vy = v.a * (vx - v.d) * (vx - v.d) + v.e;
+        pts.push(`${toX(vx).toFixed(1)},${toY(vy).toFixed(1)}`);
+      }
+      const xAxisY = toY(0).toFixed(1);
+      const yAxisX = toX(0).toFixed(1);
+      return `
+        <div class="nb-visual bridge-box">
+          <svg viewBox="0 0 304 156" class="geo-svg" aria-label="${esc(v.title)}">
+            <defs><clipPath id="paraGraphClip"><rect x="38" y="18" width="246" height="114"/></clipPath></defs>
+            ${grid}
+            ${v.yMin <= 0 && v.yMax >= 0 ? `<line x1="38" y1="${xAxisY}" x2="288" y2="${xAxisY}" stroke="#5b3e20" stroke-width="2"/>` : ''}
+            ${v.xMin <= 0 && v.xMax >= 0 ? `<line x1="${yAxisX}" y1="14" x2="${yAxisX}" y2="132" stroke="#5b3e20" stroke-width="2"/>` : ''}
+            <polyline points="${pts.join(' ')}" fill="none" stroke="#c84f36" stroke-width="3" stroke-linecap="round" clip-path="url(#paraGraphClip)"/>
+            <circle cx="${toX(v.d).toFixed(1)}" cy="${toY(v.e).toFixed(1)}" r="5" fill="#2f6b47" stroke="#fff9ea" stroke-width="1.6"/>
+            <text x="${toX(v.d).toFixed(1)}" y="${(toY(v.e) - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="900" fill="#215435">S(${v.d}|${v.e})</text>
+          </svg>
+          <div class="wc-caption">${esc(v.title)}</div>
+        </div>
+      `;
+    }
+
+    if (v.type === 'parabola_arch') {
+      return `
+        <div class="nb-visual bridge-box">
+          <svg viewBox="0 0 304 148" class="geo-svg" aria-label="Birkenholz-Parabelbogen">
+            <line x1="24" y1="122" x2="280" y2="122" stroke="#7d5d39" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 46 122 Q 152 -54 258 122" fill="none" stroke="#4f3a28" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 46 122 Q 152 -54 258 122" fill="none" stroke="#efe6d5" stroke-width="5" stroke-linecap="round"/>
+            <line x1="152" y1="34" x2="152" y2="122" stroke="#2f6b47" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="99" y1="56" x2="99" y2="122" stroke="#c84f36" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="46" cy="122" r="4.5" fill="#6b4228"/>
+            <circle cx="258" cy="122" r="4.5" fill="#c84f36"/>
+            <circle cx="152" cy="34" r="4.5" fill="#2f6b47"/>
+            <text x="46" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3a2617">0 m</text>
+            <text x="99" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="#9c2d18">x = ${v.askX} m</text>
+            <text x="152" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#215435">Mitte (x = 2)</text>
+            <text x="258" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="#9c2d18">? m</text>
+            <text x="158" y="76" font-size="11" font-weight="900" fill="#215435">Scheitel ?</text>
+            <text x="93" y="92" text-anchor="end" font-size="10.5" font-weight="900" fill="#9c2d18">Höhe ?</text>
+            <rect x="86" y="6" width="132" height="19" rx="6" fill="#fffaf0" stroke="#a07d4c" stroke-width="1.4"/>
+            <text x="152" y="19" text-anchor="middle" font-size="10.5" font-weight="900" fill="#3a2617">${esc(v.eqLabel)}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    if (v.type === 'parabola_toss') {
+      const toX = (vx: number) => 46 + (vx / v.landX) * 202;
+      const toY = (vy: number) => 122 - (vy / 2.2) * 88;
+      const pts: string[] = [];
+      for (let k = 0; k <= 30; k++) {
+        const vx = (k / 30) * v.landX;
+        const vy = -0.2 * vx * vx + 0.8 * vx + v.startH;
+        pts.push(`${toX(vx).toFixed(1)},${toY(vy).toFixed(1)}`);
+      }
+      const peakPx = toX(v.peakX).toFixed(1);
+      const peakPy = toY(v.peakH).toFixed(1);
+      return `
+        <div class="nb-visual bridge-box">
+          <svg viewBox="0 0 304 148" class="geo-svg" aria-label="Zapfen-Zielwurf Parabel">
+            <line x1="22" y1="122" x2="282" y2="122" stroke="#7d5d39" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="46" y1="82" x2="46" y2="122" stroke="#8b5a2b" stroke-width="3"/>
+            <polyline points="${pts.join(' ')}" fill="none" stroke="#c84f36" stroke-width="2.8" stroke-dasharray="5 3" stroke-linecap="round"/>
+            <line x1="${peakPx}" y1="${peakPy}" x2="${peakPx}" y2="122" stroke="#2f6b47" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="46" cy="82" r="4.5" fill="#8b5a2b" stroke="#fff9ea" stroke-width="1.4"/>
+            <circle cx="${peakPx}" cy="${peakPy}" r="5" fill="#2f6b47" stroke="#fff9ea" stroke-width="1.5"/>
+            <polygon points="238,108 258,108 255,122 241,122" fill="#c88d4e" stroke="#5b391d" stroke-width="1.6"/>
+            <text x="53" y="80" font-size="10" font-weight="800" fill="#5b3e20">Abwurf (${String(v.startH).replace('.', ',')} m)</text>
+            <text x="${peakPx}" y="${(Number(peakPy) - 8).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#215435">Max. Höhe ? m</text>
+            <text x="${peakPx}" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#215435">x = ${v.peakX} m</text>
+            <text x="248" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="#9c2d18">Weite ? m</text>
+            <rect x="64" y="6" width="176" height="19" rx="6" fill="#fffaf0" stroke="#a07d4c" stroke-width="1.4"/>
+            <text x="152" y="19" text-anchor="middle" font-size="10.5" font-weight="900" fill="#3a2617">${esc(v.eqLabel)}</text>
+          </svg>
+        </div>
+      `;
+    }
+
     if (v.type === 'unit_ladder') {
       return `
         <div class="nb-visual bridge-box">
@@ -979,9 +1239,11 @@ export class NotebookDialog {
     const ch1Done = this.st.ch01.step > CH01_TASKS.length;
     const ch1bDone = this.st.ch01b.step > CH01B_TASKS.length;
     const ch2Done = this.st.ch02.step > CH02_TASKS.length;
+    const ch2bDone = this.st.ch02b.step > CH02B_TASKS.length;
     const ch3Done = this.st.ch03.step > CH03_TASKS.length;
     const ch4Done = this.st.ch04.step > CH04_TASKS.length;
     const ch5Done = this.st.ch05.step > CH05_TASKS.length;
+    const ch5bDone = this.st.ch05b.step > CH05B_TASKS.length;
     const ch6Done = this.st.ch06.step > CH06_TASKS.length;
     const recId = getRecommendedNext(this.st)?.chapterId;
     const recTag = (cid: ChapterId) => recId === cid ? '<span class="zc-rec">Empfohlen · Weiter geht’s</span>' : '';
@@ -1005,8 +1267,16 @@ export class NotebookDialog {
       <button type="button" class="zone-card active ${recId === 'ch02' ? 'recommended' : ''}" data-open-ch="ch02">
         <span class="zc-ico">🌳</span>
         <span class="zc-copy">
-          <strong>Baumhaus-Atelier (Kap. 2) ${recTag('ch02')}</strong>
-          <small>${ch2Done ? 'Abgeschlossen ✓' : `Stufe ${this.st.ch02.clearingStage}/5`} · Geometrie, Flächen, Umfang, Dreiecke &amp; Maßstab</small>
+          <strong>Baumhaus-Atelier (2A) ${recTag('ch02')}</strong>
+          <small>${ch2Done ? 'Abgeschlossen ✓' : `Stufe ${this.st.ch02.clearingStage}/5`} · Rechteck, L-Flächen, Dreiecke &amp; Maßstab</small>
+        </span>
+        <span class="zc-go">Los ›</span>
+      </button>
+      <button type="button" class="zone-card active ${recId === 'ch02b' ? 'recommended' : ''}" data-open-ch="ch02b">
+        <span class="zc-ico">🪁</span>
+        <span class="zc-copy">
+          <strong>Formen- &amp; Drachenatelier (2B) ${recTag('ch02b')}</strong>
+          <small>${ch2bDone ? 'Abgeschlossen ✓' : `Stufe ${this.st.ch02b.clearingStage}/4`} · Quadrat, Parallelogramm, Trapez, Drache, Raute &amp; Kreis</small>
         </span>
         <span class="zc-go">Los ›</span>
       </button>
@@ -1029,8 +1299,16 @@ export class NotebookDialog {
       <button type="button" class="zone-card active ${recId === 'ch05' ? 'recommended' : ''}" data-open-ch="ch05">
         <span class="zc-ico">🪵</span>
         <span class="zc-copy">
-          <strong>Holz-Werkstatt (Kap. 5) ${recTag('ch05')}</strong>
+          <strong>Holz-Werkstatt (5A) ${recTag('ch05')}</strong>
           <small>${ch5Done ? 'Abgeschlossen ✓' : `Stufe ${this.st.ch05.clearingStage}/5`} · Lineare Funktionen, Steigung &amp; Tarife</small>
+        </span>
+        <span class="zc-go">Los ›</span>
+      </button>
+      <button type="button" class="zone-card active ${recId === 'ch05b' ? 'recommended' : ''}" data-open-ch="ch05b">
+        <span class="zc-ico">🏹</span>
+        <span class="zc-copy">
+          <strong>Parabel-Werkstatt (5B) ${recTag('ch05b')}</strong>
+          <small>${ch5bDone ? 'Abgeschlossen ✓' : `Stufe ${this.st.ch05b.clearingStage}/4`} · Binome, p-q-Formel, Parabelbogen &amp; Anwendungen</small>
         </span>
         <span class="zc-go">Los ›</span>
       </button>
@@ -1139,13 +1417,97 @@ export class NotebookDialog {
     });
   }
 
+  public openBaumhausHub(): void {
+    const c2 = this.st.ch02;
+    const c2b = this.st.ch02b;
+    const c2Status = c2.step === 0 ? 'Noch nicht gestartet' : (c2.step > CH02_TASKS.length ? 'Abgeschlossen ✓' : `Aufgabe ${c2.step} / ${CH02_TASKS.length}`);
+    const c2bStatus = c2b.step === 0 ? 'Bereit zum Start!' : (c2b.step > CH02B_TASKS.length ? 'Abgeschlossen ✓' : `Aufgabe ${c2b.step} / ${CH02B_TASKS.length}`);
+
+    this.renderShell({
+      tag: 'KAPITEL 2 · BAUMHAUS-ATELIER & FORMENWERKSTATT',
+      title: 'Welche Flächen bauen wir heute?',
+      crop: { x: 1010, y: 80, w: 460, h: 355 },
+      html: `
+        <p class="nb-lead"><b>Mia winkt vom Baumhaus in der alten Eiche:</b> „Wähle aus, ob du am Grundbau &amp; Maßstab (2A) oder direkt im <b>Formen- &amp; Drachenatelier (2B)</b> für alle 8 MBA-Grundformen weiterarbeitest!“</p>
+        <div class="hub-cards">
+          <button type="button" class="hub-card" data-hub-ch="ch02">
+            <span class="hc-ico">🌳</span>
+            <span class="hc-body">
+              <strong>Kapitel 2A · Baumhaus-Atelier</strong>
+              <small>Rechteck, L-Flächen, Dreieck, Bauplan-Maßstab &amp; Verdopplungsfalle</small>
+              <span class="hc-badge">${esc(c2Status)}</span>
+            </span>
+          </button>
+          <button type="button" class="hub-card" data-hub-ch="ch02b">
+            <span class="hc-ico">🪁</span>
+            <span class="hc-body">
+              <strong>Kapitel 2B · Formen- &amp; Drachenatelier</strong>
+              <small>Quadrat, Parallelogramm, Trapez, Drache, Raute &amp; Kreis (Umfang + Fläche)</small>
+              <span class="hc-badge new">${esc(c2bStatus)}</span>
+            </span>
+          </button>
+        </div>
+      `,
+      actions: [{ label: 'Zur Lichtung', style: 'soft', onClick: () => this.close() }]
+    });
+
+    this.body.querySelectorAll<HTMLButtonElement>('[data-hub-ch]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSfx('tap');
+        this.openChapter(btn.dataset.hubCh as ChapterId);
+      });
+    });
+  }
+
+  public openWerkstattHub(): void {
+    const c5 = this.st.ch05;
+    const c5b = this.st.ch05b;
+    const c5Status = c5.step === 0 ? 'Noch nicht gestartet' : (c5.step > CH05_TASKS.length ? 'Abgeschlossen ✓' : `Aufgabe ${c5.step} / ${CH05_TASKS.length}`);
+    const c5bStatus = c5b.step === 0 ? 'Bereit zum Start!' : (c5b.step > CH05B_TASKS.length ? 'Abgeschlossen ✓' : `Aufgabe ${c5b.step} / ${CH05B_TASKS.length}`);
+
+    this.renderShell({
+      tag: 'KAPITEL 5 · HOLZ- & PARABEL-WERKSTATT',
+      title: 'Welche Funktionen bauen wir heute?',
+      crop: { x: 1165, y: 515, w: 430, h: 325 },
+      html: `
+        <p class="nb-lead"><b>Ben wartet an der Werkbank unter der Birke:</b> „Wähle aus, ob du an <b>linearen Funktionen &amp; Seilbahn (5A)</b> oder in unserer <b>Parabel-Werkstatt (5B)</b> mit Binomischen Formeln, p-q-Formel &amp; Parabeln weiterarbeitest!“</p>
+        <div class="hub-cards">
+          <button type="button" class="hub-card" data-hub-ch="ch05">
+            <span class="hc-ico">🪵</span>
+            <span class="hc-body">
+              <strong>Kapitel 5A · Holz-Werkstatt (Linear)</strong>
+              <small>Wertetabelle, Steigung m, 2 Punkte, Nullstelle, Tarife &amp; Seilbahn</small>
+              <span class="hc-badge">${esc(c5Status)}</span>
+            </span>
+          </button>
+          <button type="button" class="hub-card" data-hub-ch="ch05b">
+            <span class="hc-ico">🏹</span>
+            <span class="hc-body">
+              <strong>Kapitel 5B · Parabel-Werkstatt (Quadratisch)</strong>
+              <small>Binomische Formeln, Ausklammern, p-q-Herleitung, Scheitelpunkt &amp; Anwendungen</small>
+              <span class="hc-badge new">${esc(c5bStatus)}</span>
+            </span>
+          </button>
+        </div>
+      `,
+      actions: [{ label: 'Zur Lichtung', style: 'soft', onClick: () => this.close() }]
+    });
+
+    this.body.querySelectorAll<HTMLButtonElement>('[data-hub-ch]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSfx('tap');
+        this.openChapter(btn.dataset.hubCh as ChapterId);
+      });
+    });
+  }
+
   public openZonePreview(zone: WorldZone): void {
     if (zone.id === 'bauwagen') {
       this.openBauwagenHub();
       return;
     }
     if (zone.id === 'baumhaus') {
-      this.openChapter('ch02');
+      this.openBaumhausHub();
       return;
     }
     if (zone.id === 'waldrand') {
@@ -1157,7 +1519,7 @@ export class NotebookDialog {
       return;
     }
     if (zone.id === 'werkstatt') {
-      this.openChapter('ch05');
+      this.openWerkstattHub();
       return;
     }
     if (zone.id === 'quelle') {
@@ -1198,7 +1560,7 @@ export class NotebookDialog {
     const unlocked2 = this.st.ch02.clearingStage;
     const unlocked3 = this.st.ch03.clearingStage;
     const unlocked4 = this.st.ch04.clearingStage;
-    const unlocked5 = this.st.ch05.clearingStage;
+    const unlocked5 = Math.max(this.st.ch05.clearingStage, this.st.ch05b.clearingStage);
     const unlocked6 = this.st.ch06.clearingStage;
     const fest = getFestStamps(this.st);
     const festHtml = `
@@ -1305,12 +1667,13 @@ export class NotebookDialog {
           </ol>
         </div>
         <div class="nb-note-box" style="margin-top:8px">
-          <b>Kapitel 2 · Geometrie &amp; Maßstab</b>
+          <b>Kapitel 2 · Alle MBA-Flächen &amp; Maßstab (2A + 2B)</b>
           <ol class="nb-steps">
-            <li><b>Rechteck:</b> Fläche A = a × b (in m²), Umfang u = 2a + 2b (in m).</li>
-            <li><b>Zusammengesetzte Flächen:</b> In Rechtecke zerlegen und Teilflächen addieren (oder Ausschnitt abziehen).</li>
-            <li><b>Dreieck:</b> A = (g × h) ÷ 2 — immer die <b>senkrechte Höhe h</b> nutzen!</li>
-            <li><b>Maßstab 1 : n:</b> Plan → Echt mit n malnehmen; Echt → Plan durch n teilen (1 m = 100 cm).</li>
+            <li><b>Rechteck &amp; Quadrat:</b> Rechteck A = a × b, u = 2a + 2b · <b>Quadrat:</b> A = a², u = 4a.</li>
+            <li><b>Zusammengesetzte Flächen &amp; Maßstab:</b> L-Flächen zerlegen/abziehen · Plan ↔ Echt mit Maßstabszahl n × / ÷ (1 m = 100 cm).</li>
+            <li><b>Dreieck &amp; Parallelogramm:</b> Dreieck A = (g × h) ÷ 2, u = a + b + c · <b>Parallelogramm:</b> A = g × h (immer senkrechte Höhe h!), u = 2a + 2b.</li>
+            <li><b>Trapez, Drache &amp; Raute:</b> Trapez A = ((a + c) ÷ 2) × h · <b>Drache &amp; Raute:</b> A = (e × f) ÷ 2 (Raute auch A = a × h, u = 4a).</li>
+            <li><b>Kreis (π ≈ 3,14):</b> Radius r = d ÷ 2 · Umfang u = π × d = 2 × π × r · Fläche A = π × r² (r × r!).</li>
           </ol>
         </div>
         <div class="nb-note-box" style="margin-top:8px">
@@ -1332,12 +1695,12 @@ export class NotebookDialog {
           </ol>
         </div>
         <div class="nb-note-box" style="margin-top:8px">
-          <b>Kapitel 5 · Lineare Funktionen</b>
+          <b>Kapitel 5 · Lineare &amp; Quadratische Funktionen (5A + 5B)</b>
           <ol class="nb-steps">
-            <li><b>Geradengleichung y = m · x + b:</b> <b>b</b> ist der Startwert bei x = 0 (y-Achsenabschnitt), <b>m</b> die Änderung pro +1 Schritt nach rechts.</li>
-            <li><b>Steigung aus 2 Punkten:</b> m = (y₂ − y₁) ÷ (x₂ − x₁) — bei fallenden Geraden ist m <b>negativ (−)</b>!</li>
-            <li><b>Punktprobe &amp; Parallel:</b> x einsetzen und mit y<sub>P</sub> vergleichen. Parallele Geraden haben <b>dieselbe Steigung m</b>.</li>
-            <li><b>Nullstelle &amp; Schnittpunkt:</b> Nullstelle bedeutet y = 0; Schnittpunkt zweier Tarife heißt beide Terme <b>gleichsetzen</b>.</li>
+            <li><b>Gerade y = m · x + b &amp; 2 Punkte:</b> Startwert b (bei x = 0), m = (y₂ − y₁) ÷ (x₂ − x₁); parallel = gleiches m; Nullstelle y = 0; Schnittpunkt = gleichsetzen.</li>
+            <li><b>Binomische Formeln &amp; Ausklammern:</b> (a ± b)² = a² ± 2ab + b² · (a + b)(a − b) = a² − b² · Bei x² + p·x = 0 einfach <b>x ausklammern</b> (Nullprodukt)!</li>
+            <li><b>p-q-Formel &amp; Quadratische Ergänzung:</b> Erst auf x² + p·x + q = 0 normieren (vor x² darf nur 1 stehen!) · x₁,₂ = −p/2 ± √((p/2)² − q) · Diskriminante D entscheidet (2 / 1 / 0 Lsg.).</li>
+            <li><b>Parabeln &amp; Scheitelpunktform:</b> y = a·(x − d)² + e hat Scheitelpunkt <b>S(d | e)</b> (Gegenzahl bei d!); a &lt; 0 öffnet nach unten, |a| &lt; 1 macht breiter.</li>
           </ol>
         </div>
         <div class="nb-note-box" style="margin-top:8px">
@@ -1646,13 +2009,42 @@ export class NotebookDialog {
         });
         return;
       }
+      if (chapterId === 'ch05b') {
+        this.renderShell({
+          tag: 'KAPITEL 5B · PARABEL-WERKSTATT',
+          title: 'Binome, p-q-Formel & Parabelbogen!',
+          crop: { x: 1165, y: 515, w: 430, h: 325 },
+          html: `
+            <p class="nb-lead"><b>Ben breitet Baupläne, Zirkel und bunte Holz-Quadrate auf der Werkbank aus:</b> „Hier in der Parabel-Werkstatt knacken wir den gesamten quadratischen MBA-Block: <b>Binomische Formeln</b> (vorwärts &amp; rückwärts), <b>Ausklammern</b>, die <b>Herleitung der p-q-Formel</b> per quadratischer Ergänzung, <b>Scheitelpunktform</b> – und echte Waldkita-Projekte vom <b>Birken-Parabelbogen</b> über Lios <b>Zapfen-Zielwurf</b> bis zum <b>Erdbeerbeet</b>!“</p>
+            <p class="nb-small">Mit <b>11 anschaulichen Schritten</b> (Quadrat-Mosaik, p-q-Tafel, Parabel-Schieber &amp; Beet-Optimierer) und einem ehrlichen <b>5er-Parabelcheck</b> wächst deine Werkstatt live weiter!</p>
+          `,
+          actions: [
+            {
+              label: 'Parabel-Werkstatt starten',
+              ico: '🏹',
+              style: 'primary',
+              onClick: () => {
+                ch.step = 1;
+                ch.draft = null;
+                this.cb.onSave();
+                this.cb.onUpdateHud();
+                this.engine.celebrate(1345, 690);
+                playSfx('milestone');
+                this.openChapter('ch05b');
+              }
+            },
+            { label: 'Zur Übersicht', style: 'soft', onClick: () => this.openWerkstattHub() }
+          ]
+        });
+        return;
+      }
       if (chapterId === 'ch05') {
         this.renderShell({
-          tag: 'KAPITEL 5 · HOLZ-WERKSTATT',
+          tag: 'KAPITEL 5A · HOLZ-WERKSTATT',
           title: 'Die große Waldkita-Seilbahn!',
           crop: { x: 1165, y: 515, w: 430, h: 325 },
           html: `
-            <p class="nb-lead"><b>Ben hält Brett, Maßstab und Bleistift bereit:</b> „Für unser Finale bauen wir an der Holz-Werkstatt Vogelhaus, Bauplan-Staffelei, Holztiere, Balkenregal – und spannen unsere große <b>Waldkita-Seilbahn</b> von der Eiche bis zur Birke!“</p>
+            <p class="nb-lead"><b>Ben hält Brett, Maßstab und Bleistift bereit:</b> „Hier bauen wir an der Holz-Werkstatt Vogelhaus, Bauplan-Staffelei, Holztiere, Balkenregal – und spannen unsere große <b>Waldkita-Seilbahn</b> von der Eiche bis zur Birke!“</p>
             <p class="nb-small">Mit jedem Abschnitt wächst deine Werkstatt <b>live auf der Karte</b> (Vogelhaus-Pfosten, Klapp-Staffelei, geschnitzte Holztiere, Birkenholz-Regal und am Ende die leuchtende Seilbahn mit warmen Werkstatt-Lampions)!</p>
           `,
           actions: [
@@ -1669,7 +2061,8 @@ export class NotebookDialog {
                 playSfx('milestone');
                 this.openChapter('ch05');
               }
-            }
+            },
+            { label: 'Zur Übersicht', style: 'soft', onClick: () => this.openWerkstattHub() }
           ]
         });
         return;
@@ -1730,9 +2123,37 @@ export class NotebookDialog {
         return;
       }
 
+      if (chapterId === 'ch02b') {
+        this.renderShell({
+          tag: 'KAPITEL 2B · FORMEN- & DRACHENATELIER',
+          title: 'Alle MBA-Grundformen rund ums Baumhaus!',
+          crop: { x: 1010, y: 80, w: 460, h: 355 },
+          html: `
+            <p class="nb-lead"><b>Mia rollt bunte Bastelbögen auf der Baumhaus-Plattform aus:</b> „Rund um unsere alte Eiche planen wir sechs spannende Grundformen: den quadratischen Sandkasten, schräge Sonnensegel &amp; Wimpel (<b>Parallelogramm</b>), <b>Trapez</b>-Maltisch &amp; Bücher-Überdachung, unseren <b>Winddrachen</b>, ein Filz-<b>Rauten</b>-Banner und den runden Fest-<b>Blütenkranz</b> (<b>Kreis</b>)!“</p>
+            <p class="nb-small">Mit <b>9 anschaulichen Schritten</b> (Scherungs-Trick &amp; Drachen-Rechteck) und einem ehrlichen <b>5er-Formencheck</b> machst du alle 8 MBA-Grundformen 100 % sicher!</p>
+          `,
+          actions: [
+            {
+              label: 'Formen-Atelier starten',
+              ico: '🪁',
+              style: 'primary',
+              onClick: () => {
+                ch.step = 1;
+                ch.draft = null;
+                this.cb.onSave();
+                this.cb.onUpdateHud();
+                this.openChapter('ch02b');
+              }
+            },
+            { label: 'Zur Übersicht', style: 'soft', onClick: () => this.openBaumhausHub() }
+          ]
+        });
+        return;
+      }
+
       if (chapterId === 'ch02') {
         this.renderShell({
-          tag: 'KAPITEL 2 · BAUMHAUS-ATELIER',
+          tag: 'KAPITEL 2A · BAUMHAUS-ATELIER',
           title: 'Wir bauen das Baumhaus-Atelier!',
           crop: { x: 1010, y: 80, w: 460, h: 355 },
           html: `
@@ -1752,7 +2173,7 @@ export class NotebookDialog {
                 this.openChapter('ch02');
               }
             },
-            { label: 'Zur Lichtung', style: 'soft', onClick: () => this.close() }
+            { label: 'Zur Übersicht', style: 'soft', onClick: () => this.openBaumhausHub() }
           ]
         });
         return;
@@ -1832,7 +2253,7 @@ export class NotebookDialog {
 
     const isExam = !isReview && Boolean(task.isExam);
     const examNum = ch.step - cfg.examStart;
-    const chLabel = chapterId === 'ch06' ? '6' : chapterId === 'ch05' ? '5' : chapterId === 'ch04' ? '4' : chapterId === 'ch03' ? '3' : chapterId === 'ch02' ? '2' : (chapterId === 'ch01b' ? '1B' : '1A');
+    const chLabel = chapterId === 'ch06' ? '6' : chapterId === 'ch05b' ? '5B' : chapterId === 'ch05' ? '5A' : chapterId === 'ch04' ? '4' : chapterId === 'ch03' ? '3' : chapterId === 'ch02b' ? '2B' : chapterId === 'ch02' ? '2A' : (chapterId === 'ch01b' ? '1B' : '1A');
     const remExtras = ch.extraQueue?.length || 0;
     const tag = isReview
       ? `NACHARBEITEN · KOMPETENZCHECK ${chLabel}`
@@ -1845,13 +2266,14 @@ export class NotebookDialog {
     if (!ch.draft) {
       ch.draft = {
         values: task.fields.map(f => {
-          if (f.kind === 'refine_cake' || f.kind === 'merge_bars' || f.kind === 'repeat_bars') return 1;
+          if (f.kind === 'refine_cake' || f.kind === 'merge_bars' || f.kind === 'repeat_bars' || f.kind === 'parabola_fence') return 1;
           if (
             f.kind === 'dual_trays' || f.kind === 'area_mul' || f.kind === 'pour_cups' || f.kind === 'div_flip' ||
-            f.kind === 'rect_grid' || f.kind === 'lshape_cut' || f.kind === 'tri_fold' || f.kind === 'scale_ruler' ||
+            f.kind === 'rect_grid' || f.kind === 'lshape_cut' || f.kind === 'tri_fold' || f.kind === 'para_shear' || f.kind === 'kite_box' || f.kind === 'scale_ruler' ||
             f.kind === 'pct_grid' || f.kind === 'pct_bar' || f.kind === 'discount_bar' || f.kind === 'dreisatz_table' ||
             f.kind === 'bar_chart_build' || f.kind === 'mean_stacks' || f.kind === 'median_sorter' || f.kind === 'prob_urn' || f.kind === 'prob_tree' ||
             f.kind === 'func_table' || f.kind === 'slope_tri' || f.kind === 'neg_slope' || f.kind === 'intersect_slider' || f.kind === 'zipline_span' ||
+            f.kind === 'binom_square' || f.kind === 'quad_complete' || f.kind === 'parabola_vertex' ||
             f.kind === 'liter_pour' || f.kind === 'cuboid_layers' || f.kind === 'surface_net' || f.kind === 'step_trough' || f.kind === 'cyl_fill' || f.kind === 'barrel_compare'
           ) return 0;
           return '';
@@ -1873,13 +2295,13 @@ export class NotebookDialog {
       const hasQueuedExtra = queuedExtras.length > 0;
       const milestoneCrop = chapterId === 'ch06'
         ? { x: 65, y: 585, w: 660, h: 310 }
-        : chapterId === 'ch05'
+        : (chapterId === 'ch05' || chapterId === 'ch05b')
           ? { x: 1165, y: 515, w: 430, h: 325 }
           : chapterId === 'ch04'
             ? { x: 55, y: 310, w: 420, h: 315 }
             : chapterId === 'ch03'
               ? { x: 210, y: 175, w: 390, h: 280 }
-              : chapterId === 'ch02'
+              : (chapterId === 'ch02' || chapterId === 'ch02b')
                 ? { x: 985, y: 95, w: 480, h: 380 }
                 : (chapterId === 'ch01b' ? { x: 495, y: 145, w: 420, h: 270 } : { x: 640, y: 370, w: 480, h: 310 });
       const pacingBannerHtml = d.pacingNote
@@ -1899,7 +2321,7 @@ export class NotebookDialog {
           <div class="nb-success">
             <span class="nb-ok-ico">✓</span>
             <div>
-              <strong>${isFinale ? (chapterId === 'ch06' ? 'Die Waldquelle & Wasser-Laternen erstrahlen!' : chapterId === 'ch05' ? 'Die Holz-Werkstatt & Seilbahn erstrahlen!' : chapterId === 'ch04' ? 'Morgenkreis & Tipi erstrahlen!' : chapterId === 'ch03' ? 'Der Waldkita-Basar erstrahlt!' : chapterId === 'ch02' ? 'Das Baumhaus-Atelier erstrahlt!' : chapterId === 'ch01b' ? 'Rezeptbuch gemeistert!' : 'Das ganze Waldfest ist gedeckt!') : 'Genau richtig!'}</strong>
+              <strong>${isFinale ? (chapterId === 'ch06' ? 'Die Waldquelle & Wasser-Laternen erstrahlen!' : chapterId === 'ch05b' ? 'Die Parabel-Werkstatt erstrahlt!' : chapterId === 'ch05' ? 'Die Holz-Werkstatt & Seilbahn erstrahlen!' : chapterId === 'ch04' ? 'Morgenkreis & Tipi erstrahlen!' : chapterId === 'ch03' ? 'Der Waldkita-Basar erstrahlt!' : chapterId === 'ch02b' ? 'Das Formen- & Drachenatelier glänzt!' : chapterId === 'ch02' ? 'Das Baumhaus-Atelier erstrahlt!' : chapterId === 'ch01b' ? 'Rezeptbuch gemeistert!' : 'Das ganze Waldfest ist gedeckt!') : 'Genau richtig!'}</strong>
               <div>${esc(d.explain || task.hints[2])}</div>
             </div>
           </div>
@@ -1907,17 +2329,21 @@ export class NotebookDialog {
           ${isFinale
             ? (chapterId === 'ch06'
                 ? '<p class="nb-lead">Wasserrad, Bambus-Messbecher, Eichen-Regenfass, Seerosen-Steg und alle leuchtenden Wasser-Laternen verwandeln deine Waldquelle! Starte jetzt den <b>5-teiligen MBA-Kompetenzcheck Volumen &amp; Körper ohne Hilfe</b>.</p>'
-                : chapterId === 'ch05'
-                  ? '<p class="nb-lead">Vogelhaus, Staffelei, geschnitzte Holztiere, Balkenregal und die leuchtende Seilbahn über der Lichtung sind fertig! Starte jetzt den <b>5-teiligen MBA-Kompetenzcheck Lineare Funktionen ohne Hilfe</b>.</p>'
-                  : chapterId === 'ch04'
-                    ? '<p class="nb-lead">Wettertafel, Woll-Sitzkissen, Kastanien-Schale, Waldtee-Kessel über dem Feuer und die warme Lichterkette verwandeln deinen Morgenkreis! Starte jetzt den <b>5-teiligen MBA-Kompetenzcheck Statistik &amp; Zufall ohne Hilfe</b>.</p>'
-                    : chapterId === 'ch03'
-                      ? '<p class="nb-lead">Kastanien-Körbe, Kreidetafel, Sonnendach, Honig-Tablett und warme Lichterkette verwandeln deinen Waldrand in einen echten Basar! Jetzt wartet der <b>5-teiligen MBA-Kompetenzcheck Prozent &amp; Dreisatz ohne Hilfe</b>.</p>'
-                      : chapterId === 'ch02'
-                        ? '<p class="nb-lead">Leseteppich, Seilnetz, Sonnensegel, Bücherkorb und warme Lampions schmücken jetzt deine alte Eiche! Starte direkt den <b>5-teiligen MBA-Kompetenzcheck Geometrie ohne Hilfe</b>.</p>'
-                        : chapterId === 'ch01b'
-                          ? '<p class="nb-lead">Die goldenen Lampions leuchten am Bauwagen! Jetzt wartet nur noch der kurze <b>3-teilige 1B-Kompetenzcheck ohne Hilfe</b>.</p>'
-                          : '<p class="nb-lead">Mia, Ben und Lio feiern an der gedeckten Tafel! Schau dir kurz die Lichtung an oder starte direkt den 5-teiligen <b>MBA-Kompetenzcheck ohne Hilfe</b>.</p>')
+                : chapterId === 'ch05b'
+                  ? '<p class="nb-lead">Holzmosaik, Parabel-Rechentafel, gebogener Birkenbogen, Zapfen-Zielkorb und leuchtende Lichter krönen deine Werkstatt! Starte jetzt den <b>5-teiligen MBA-Parabelcheck ohne Hilfe</b>.</p>'
+                  : chapterId === 'ch05'
+                    ? '<p class="nb-lead">Vogelhaus, Staffelei, geschnitzte Holztiere, Balkenregal und die leuchtende Seilbahn über der Lichtung sind fertig! Starte jetzt den <b>5-teiligen MBA-Kompetenzcheck Lineare Funktionen ohne Hilfe</b>.</p>'
+                    : chapterId === 'ch04'
+                      ? '<p class="nb-lead">Wettertafel, Woll-Sitzkissen, Kastanien-Schale, Waldtee-Kessel über dem Feuer und die warme Lichterkette verwandeln deinen Morgenkreis! Starte jetzt den <b>5-teiligen MBA-Kompetenzcheck Statistik &amp; Zufall ohne Hilfe</b>.</p>'
+                      : chapterId === 'ch03'
+                        ? '<p class="nb-lead">Kastanien-Körbe, Kreidetafel, Sonnendach, Honig-Tablett und warme Lichterkette verwandeln deinen Waldrand in einen echten Basar! Jetzt wartet der <b>5-teiligen MBA-Kompetenzcheck Prozent &amp; Dreisatz ohne Hilfe</b>.</p>'
+                        : chapterId === 'ch02b'
+                          ? '<p class="nb-lead">Formen-Wimpel, Trapez-Dach, Winddrachen, Filz-Raute und der runde Blütenkranz schmücken deine alte Eiche! Starte jetzt den <b>5-teiligen MBA-Formencheck ohne Hilfe</b>.</p>'
+                          : chapterId === 'ch02'
+                            ? '<p class="nb-lead">Leseteppich, Seilnetz, Sonnensegel, Bücherkorb und warme Lampions schmücken jetzt deine alte Eiche! Starte direkt den <b>5-teiligen MBA-Kompetenzcheck Geometrie ohne Hilfe</b>.</p>'
+                            : chapterId === 'ch01b'
+                              ? '<p class="nb-lead">Die goldenen Lampions leuchten am Bauwagen! Jetzt wartet nur noch der kurze <b>3-teilige 1B-Kompetenzcheck ohne Hilfe</b>.</p>'
+                              : '<p class="nb-lead">Mia, Ben und Lio feiern an der gedeckten Tafel! Schau dir kurz die Lichtung an oder starte direkt den 5-teiligen <b>MBA-Kompetenzcheck ohne Hilfe</b>.</p>')
             : ''}
         `,
         actions: [
@@ -2167,6 +2593,53 @@ export class NotebookDialog {
             </div>
             <button type="button" class="flip-btn ${doubled ? 'on' : ''}" data-trifold-f="${i}">
               ${doubled ? '✓ Zum Rechteck verdoppelt (Dreieck = Hälfte)' : '↻ Zweites Dreieck anlegen (zum Rechteck)'}
+            </button>
+          </div>
+        `;
+      } else if (f.kind === 'para_shear') {
+        const sheared = Number(d.values[i]) === 1;
+        html += `
+          <div class="nb-visual bridge-box" style="margin-bottom:10px">
+            <svg viewBox="0 0 304 132" class="geo-svg" id="paraShearSvg">
+              ${sheared
+                ? `<polygon points="62,102 102,102 102,24" fill="none" stroke="#9e8767" stroke-width="1.5" stroke-dasharray="4,3"/>
+                   <polygon points="102,24 262,24 222,102 102,102" fill="#d8ebd5" stroke="#366b47" stroke-width="2.5"/>
+                   <polygon points="222,102 262,102 262,24" fill="rgba(232,184,90,0.58)" stroke="#9a6820" stroke-width="2" stroke-dasharray="5,4"/>
+                   <rect x="102" y="90" width="12" height="12" fill="none" stroke="#366b47" stroke-width="1.8"/>
+                   <text x="182" y="121" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2617">Grundseite g = ${f.base} m</text>
+                   <text x="94" y="66" text-anchor="end" font-size="12.5" font-weight="800" fill="#b84a27">h = ${f.height} m</text>`
+                : `<polygon points="62,102 222,102 262,24 102,24" fill="#d8ebd5" stroke="#366b47" stroke-width="2.5"/>
+                   <line x1="102" y1="24" x2="102" y2="102" stroke="#c0522b" stroke-width="2.2" stroke-dasharray="5,4"/>
+                   <rect x="102" y="90" width="12" height="12" fill="none" stroke="#c0522b" stroke-width="1.8"/>
+                   <text x="142" y="121" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2617">Grundseite g = ${f.base} m</text>
+                   <text x="110" y="66" text-anchor="start" font-size="12.5" font-weight="800" fill="#b84a27">h = ${f.height} m</text>`}
+            </svg>
+            <div class="wc-caption" id="paraShearNote" style="margin:6px 0">
+              ${sheared ? 'Das linke Dreieck passt rechts exakt hinein — es entsteht ein ganz normales g × h-Rechteck!' : 'Tippe unten, um das linke Dreieck entlang der Höhe abzuschneiden und rechts anzulegen!'}
+            </div>
+            <button type="button" class="flip-btn ${sheared ? 'on' : ''}" data-parashear-f="${i}">
+              ${sheared ? '✓ Zum Rechteck verschoben (A = g · h)' : '✂️ Ecke abschneiden & rüberschieben'}
+            </button>
+          </div>
+        `;
+      } else if (f.kind === 'kite_box') {
+        const boxed = Number(d.values[i]) === 1;
+        html += `
+          <div class="nb-visual bridge-box" style="margin-bottom:10px">
+            <svg viewBox="0 0 320 132" class="geo-svg" id="kiteBoxSvg">
+              ${boxed ? `<rect x="76" y="18" width="168" height="96" fill="rgba(232,184,90,0.34)" stroke="#9a6820" stroke-width="2" stroke-dasharray="5,4"/>` : ''}
+              <polygon points="160,18 244,52 160,114 76,52" fill="#d8ebd5" stroke="#366b47" stroke-width="2.5"/>
+              <line x1="160" y1="18" x2="160" y2="114" stroke="#c0522b" stroke-width="2" stroke-dasharray="5,4"/>
+              <line x1="76" y1="52" x2="244" y2="52" stroke="#c0522b" stroke-width="2" stroke-dasharray="5,4"/>
+              <rect x="160" y="52" width="10" height="10" fill="none" stroke="#c0522b" stroke-width="1.6"/>
+              <text x="166" y="88" text-anchor="start" font-size="11.5" font-weight="800" fill="#b84a27">e = ${f.e} cm</text>
+              <text x="202" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b84a27">f = ${f.f} cm</text>
+            </svg>
+            <div class="wc-caption" id="kiteBoxNote" style="margin:6px 0">
+              ${boxed ? 'In jedem der 4 Viertel füllt der Drachen exakt die Hälfte — zusammen genau (e · f) ÷ 2!' : 'Tippe unten, um das e × f-Rechteck um den Winddrachen aufzuklappen!'}
+            </div>
+            <button type="button" class="flip-btn ${boxed ? 'on' : ''}" data-kitebox-f="${i}">
+              ${boxed ? '✓ Umgebungs-Rechteck aktiv (Drachen = Hälfte)' : '📦 Rechteck um den Drachen zeigen'}
             </button>
           </div>
         `;
@@ -2476,6 +2949,79 @@ export class NotebookDialog {
             </button>
           </div>
         `;
+      } else if (f.kind === 'binom_square') {
+        const active = Number(d.values[i]) === 1;
+        html += `
+          <div class="nb-visual bridge-box" style="margin-bottom:10px">
+            <svg viewBox="0 0 304 148" class="geo-svg" id="binomSqSvg" aria-label="1. Binomische Formel als Quadrat-Mosaik">
+              ${this.renderBinomSquareSvg(f.aLabel, f.b, active)}
+            </svg>
+            <div class="wc-caption" id="binomSqNote" style="margin:6px 0">
+              ${active ? 'Alle 4 Holzteile sichtbar: Addiere x², die beiden Rechteck-Streifen und das kleine Eckquadrat!' : `Tippe unten, um das Quadrat (${f.aLabel} + ${f.b})² in seine 4 Holzteile zu zerlegen!`}
+            </div>
+            <button type="button" class="flip-btn ${active ? 'on' : ''}" data-binomsq-f="${i}">
+              ${active ? '✓ In 4 Holzteile zerlegt' : '📐 In 4 Holzteile zerlegen'}
+            </button>
+          </div>
+        `;
+      } else if (f.kind === 'quad_complete') {
+        const active = Number(d.values[i]) === 1;
+        html += `
+          <div class="nb-visual bridge-box" style="margin-bottom:10px">
+            <div id="quadCompStage">${this.renderQuadCompleteHtml(f.p, f.q, active)}</div>
+            <div class="wc-caption" id="quadCompNote" style="margin:6px 0">
+              ${active ? 'Lies die Ergänzungszahl (p/2)² ab und löse bis zu x₁ und x₂ auf!' : 'Tippe unten, um quadratisch zu ergänzen und die Herleitung der p-q-Formel zu sehen!'}
+            </div>
+            <button type="button" class="flip-btn ${active ? 'on' : ''}" data-quadcomp-f="${i}">
+              ${active ? '✓ Quadratische Ergänzung & p-q-Herleitung sichtbar' : '🧮 Quadratisch ergänzen'}
+            </button>
+          </div>
+        `;
+      } else if (f.kind === 'parabola_vertex') {
+        const matched = Number(d.values[i]) === 1;
+        const curD = matched ? f.targetD : 0;
+        const curE = matched ? f.targetE : 0;
+        html += `
+          <div class="nb-visual bridge-box" style="margin-bottom:10px">
+            <div class="fm-eq-pill" id="vertexFormulaOut" style="display:inline-block;margin-bottom:7px">${this.formatVertexEq(curD, curE)}</div>
+            <svg viewBox="0 0 304 156" class="geo-svg" id="vertexSvg" aria-label="Verschiebung der Normalparabel zum Scheitelpunkt">
+              ${this.renderParabolaVertexSvg(curD, curE, f.targetD, f.targetE)}
+            </svg>
+            <label class="nb-slider-row">
+              <span>Rechts / Links d</span>
+              <input type="range" id="nbVertexD" min="-3" max="3" step="1" value="${curD}" data-vertex-f="${i}">
+              <output id="nbVertexDOut">d = ${curD}</output>
+            </label>
+            <label class="nb-slider-row" style="margin-top:4px">
+              <span>Hoch / Tief e</span>
+              <input type="range" id="nbVertexE" min="-3" max="3" step="1" value="${curE}" data-vertex-f="${i}">
+              <output id="nbVertexEOut">e = ${curE}</output>
+            </label>
+            <div class="wc-caption" id="vertexNote" style="margin-top:5px">
+              ${matched ? `✓ Scheitelpunkt S(${f.targetD} | ${f.targetE}) exakt getroffen! Lies jetzt beide Nullstellen x₁ < x₂ ab.` : `Schiebe beide Regler exakt auf S(${f.targetD} | ${f.targetE})!`}
+            </div>
+          </div>
+        `;
+      } else if (f.kind === 'parabola_fence') {
+        const curX = Number(d.values[i]) || 1;
+        const curB = Number((f.halfPerim - curX).toFixed(1));
+        const curArea = Number((curX * curB).toFixed(2));
+        const isOpt = Math.abs(curX - f.optX) < 1e-6;
+        html += `
+          <div class="nb-visual bridge-box" style="margin-bottom:10px">
+            <svg viewBox="0 0 304 148" class="geo-svg" id="fenceSvg" aria-label="Walderdbeer-Beet Optimierung">
+              ${this.renderParabolaFenceSvg(f.halfPerim, f.optX, curX)}
+            </svg>
+            <label class="nb-slider-row">
+              <span>Beet-Breite x</span>
+              <input type="range" id="nbFenceRange" min="1" max="${f.halfPerim - 1}" step="0.5" value="${curX}" data-fence-f="${i}">
+              <output id="nbFenceOut">x = ${String(curX).replace('.', ',')} m</output>
+            </label>
+            <div class="wc-caption" id="fenceNote" style="margin-top:4px">
+              ${isOpt ? `✓ Maximum erreicht (${String(curX).replace('.', ',')} m × ${String(curB).replace('.', ',')} m = ${String(curArea).replace('.', ',')} m²)!` : `Aktuell ${String(curX).replace('.', ',')} m × ${String(curB).replace('.', ',')} m = ${String(curArea).replace('.', ',')} m² – suche die allergrößte Fläche!`}
+            </div>
+          </div>
+        `;
       } else if (f.kind === 'liter_pour') {
         const cups = Number(d.values[i]) || 0;
         const pct = Math.min(100, Math.round((cups / f.targetCups) * 100));
@@ -2623,13 +3169,13 @@ export class NotebookDialog {
       crop: ch.step === 1
         ? (chapterId === 'ch06'
             ? { x: 65, y: 585, w: 660, h: 310 }
-            : chapterId === 'ch05'
+            : (chapterId === 'ch05' || chapterId === 'ch05b')
               ? { x: 1165, y: 515, w: 430, h: 325 }
               : chapterId === 'ch04'
                 ? { x: 55, y: 310, w: 420, h: 315 }
                 : chapterId === 'ch03'
                   ? { x: 200, y: 175, w: 390, h: 280 }
-                  : chapterId === 'ch02' ? { x: 1010, y: 80, w: 460, h: 355 } : { x: 510, y: 150, w: 420, h: 270 })
+                  : (chapterId === 'ch02' || chapterId === 'ch02b') ? { x: 1010, y: 80, w: 460, h: 355 } : { x: 510, y: 150, w: 420, h: 270 })
         : undefined,
       html,
       actions: [
@@ -2977,6 +3523,77 @@ export class NotebookDialog {
         }
         btn.classList.toggle('on', Boolean(doubled));
         btn.textContent = doubled ? '✓ Zum Rechteck verdoppelt (Dreieck = Hälfte)' : '↻ Zweites Dreieck anlegen (zum Rechteck)';
+        this.clearFeedback();
+        this.cb.onSave();
+      });
+    });
+
+    // Chapter 2B: Interactive para_shear (Cut corner triangle & move to form rectangle)
+    this.body.querySelectorAll<HTMLButtonElement>('[data-parashear-f]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSfx('slice');
+        const fi = Number(btn.dataset.parashearF);
+        const f = task.fields[fi];
+        if (!f || f.kind !== 'para_shear') return;
+        const sheared = Number(d.values[fi]) === 1 ? 0 : 1;
+        d.values[fi] = sheared;
+        const svg = this.body.querySelector<SVGSVGElement>('#paraShearSvg');
+        const note = this.body.querySelector<HTMLElement>('#paraShearNote');
+        if (svg) {
+          svg.innerHTML = sheared
+            ? `<polygon points="62,102 102,102 102,24" fill="none" stroke="#9e8767" stroke-width="1.5" stroke-dasharray="4,3"/>
+               <polygon points="102,24 262,24 222,102 102,102" fill="#d8ebd5" stroke="#366b47" stroke-width="2.5"/>
+               <polygon points="222,102 262,102 262,24" fill="rgba(232,184,90,0.58)" stroke="#9a6820" stroke-width="2" stroke-dasharray="5,4"/>
+               <rect x="102" y="90" width="12" height="12" fill="none" stroke="#366b47" stroke-width="1.8"/>
+               <text x="182" y="121" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2617">Grundseite g = ${f.base} m</text>
+               <text x="94" y="66" text-anchor="end" font-size="12.5" font-weight="800" fill="#b84a27">h = ${f.height} m</text>`
+            : `<polygon points="62,102 222,102 262,24 102,24" fill="#d8ebd5" stroke="#366b47" stroke-width="2.5"/>
+               <line x1="102" y1="24" x2="102" y2="102" stroke="#c0522b" stroke-width="2.2" stroke-dasharray="5,4"/>
+               <rect x="102" y="90" width="12" height="12" fill="none" stroke="#c0522b" stroke-width="1.8"/>
+               <text x="142" y="121" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3a2617">Grundseite g = ${f.base} m</text>
+               <text x="110" y="66" text-anchor="start" font-size="12.5" font-weight="800" fill="#b84a27">h = ${f.height} m</text>`;
+        }
+        if (note) {
+          note.textContent = sheared
+            ? 'Das linke Dreieck passt rechts exakt hinein — es entsteht ein ganz normales g × h-Rechteck!'
+            : 'Tippe unten, um das linke Dreieck entlang der Höhe abzuschneiden und rechts anzulegen!';
+        }
+        btn.classList.toggle('on', Boolean(sheared));
+        btn.textContent = sheared ? '✓ Zum Rechteck verschoben (A = g · h)' : '✂️ Ecke abschneiden & rüberschieben';
+        this.clearFeedback();
+        this.cb.onSave();
+      });
+    });
+
+    // Chapter 2B: Interactive kite_box (Bounding rectangle e x f around kite)
+    this.body.querySelectorAll<HTMLButtonElement>('[data-kitebox-f]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSfx('slice');
+        const fi = Number(btn.dataset.kiteboxF);
+        const f = task.fields[fi];
+        if (!f || f.kind !== 'kite_box') return;
+        const boxed = Number(d.values[fi]) === 1 ? 0 : 1;
+        d.values[fi] = boxed;
+        const svg = this.body.querySelector<SVGSVGElement>('#kiteBoxSvg');
+        const note = this.body.querySelector<HTMLElement>('#kiteBoxNote');
+        if (svg) {
+          svg.innerHTML = `
+            ${boxed ? `<rect x="76" y="18" width="168" height="96" fill="rgba(232,184,90,0.34)" stroke="#9a6820" stroke-width="2" stroke-dasharray="5,4"/>` : ''}
+            <polygon points="160,18 244,52 160,114 76,52" fill="#d8ebd5" stroke="#366b47" stroke-width="2.5"/>
+            <line x1="160" y1="18" x2="160" y2="114" stroke="#c0522b" stroke-width="2" stroke-dasharray="5,4"/>
+            <line x1="76" y1="52" x2="244" y2="52" stroke="#c0522b" stroke-width="2" stroke-dasharray="5,4"/>
+            <rect x="160" y="52" width="10" height="10" fill="none" stroke="#c0522b" stroke-width="1.6"/>
+            <text x="166" y="88" text-anchor="start" font-size="11.5" font-weight="800" fill="#b84a27">e = ${f.e} cm</text>
+            <text x="202" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b84a27">f = ${f.f} cm</text>
+          `;
+        }
+        if (note) {
+          note.textContent = boxed
+            ? 'In jedem der 4 Viertel füllt der Drachen exakt die Hälfte — zusammen genau (e · f) ÷ 2!'
+            : 'Tippe unten, um das e × f-Rechteck um den Winddrachen aufzuklappen!';
+        }
+        btn.classList.toggle('on', Boolean(boxed));
+        btn.textContent = boxed ? '✓ Umgebungs-Rechteck aktiv (Drachen = Hälfte)' : '📦 Rechteck um den Drachen zeigen';
         this.clearFeedback();
         this.cb.onSave();
       });
@@ -3431,6 +4048,116 @@ export class NotebookDialog {
         this.cb.onSave();
       });
     });
+
+    // Chapter 5B: Interactive binom_square ((a+b)^2 4-tile split)
+    this.body.querySelectorAll<HTMLButtonElement>('[data-binomsq-f]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSfx('slice');
+        const fi = Number(btn.dataset.binomsqF);
+        const f = task.fields[fi];
+        if (!f || f.kind !== 'binom_square') return;
+        const active = Number(d.values[fi]) === 1 ? 0 : 1;
+        d.values[fi] = active;
+        const svg = this.body.querySelector<SVGSVGElement>('#binomSqSvg');
+        const note = this.body.querySelector<HTMLElement>('#binomSqNote');
+        if (svg) svg.innerHTML = this.renderBinomSquareSvg(f.aLabel, f.b, Boolean(active));
+        if (note) {
+          note.textContent = active
+            ? 'Alle 4 Holzteile sichtbar: Addiere x², die beiden Rechteck-Streifen und das kleine Eckquadrat!'
+            : `Tippe unten, um das Quadrat (${f.aLabel} + ${f.b})² in seine 4 Holzteile zu zerlegen!`;
+        }
+        btn.classList.toggle('on', Boolean(active));
+        btn.textContent = active ? '✓ In 4 Holzteile zerlegt' : '📐 In 4 Holzteile zerlegen';
+        this.clearFeedback();
+        this.cb.onSave();
+      });
+    });
+
+    // Chapter 5B: Interactive quad_complete (Step-by-step p-q derivation)
+    this.body.querySelectorAll<HTMLButtonElement>('[data-quadcomp-f]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSfx('slice');
+        const fi = Number(btn.dataset.quadcompF);
+        const f = task.fields[fi];
+        if (!f || f.kind !== 'quad_complete') return;
+        const active = Number(d.values[fi]) === 1 ? 0 : 1;
+        d.values[fi] = active;
+        const stage = this.body.querySelector<HTMLElement>('#quadCompStage');
+        const note = this.body.querySelector<HTMLElement>('#quadCompNote');
+        if (stage) stage.innerHTML = this.renderQuadCompleteHtml(f.p, f.q, Boolean(active));
+        if (note) {
+          note.textContent = active
+            ? 'Lies die Ergänzungszahl (p/2)² ab und löse bis zu x₁ und x₂ auf!'
+            : 'Tippe unten, um quadratisch zu ergänzen und die Herleitung der p-q-Formel zu sehen!';
+        }
+        btn.classList.toggle('on', Boolean(active));
+        btn.textContent = active ? '✓ Quadratische Ergänzung & p-q-Herleitung sichtbar' : '🧮 Quadratisch ergänzen';
+        this.clearFeedback();
+        this.cb.onSave();
+      });
+    });
+
+    // Chapter 5B: Interactive parabola_vertex (Dual slider d & e for vertex form)
+    const vertexD = this.body.querySelector<HTMLInputElement>('#nbVertexD');
+    const vertexE = this.body.querySelector<HTMLInputElement>('#nbVertexE');
+    if (vertexD && vertexE) {
+      const syncVertex = () => {
+        playSfx('tap');
+        const fi = Number(vertexD.dataset.vertexF);
+        const f = task.fields[fi];
+        if (!f || f.kind !== 'parabola_vertex') return;
+        const curD = Number(vertexD.value);
+        const curE = Number(vertexE.value);
+        const matched = curD === f.targetD && curE === f.targetE;
+        d.values[fi] = matched ? 1 : 0;
+        const outD = this.body.querySelector<HTMLOutputElement>('#nbVertexDOut');
+        const outE = this.body.querySelector<HTMLOutputElement>('#nbVertexEOut');
+        const formulaOut = this.body.querySelector<HTMLElement>('#vertexFormulaOut');
+        const svg = this.body.querySelector<SVGSVGElement>('#vertexSvg');
+        const note = this.body.querySelector<HTMLElement>('#vertexNote');
+        if (outD) outD.textContent = `d = ${curD}`;
+        if (outE) outE.textContent = `e = ${curE}`;
+        if (formulaOut) formulaOut.textContent = this.formatVertexEq(curD, curE);
+        if (svg) svg.innerHTML = this.renderParabolaVertexSvg(curD, curE, f.targetD, f.targetE);
+        if (note) {
+          note.textContent = matched
+            ? `✓ Scheitelpunkt S(${f.targetD} | ${f.targetE}) exakt getroffen! Lies jetzt beide Nullstellen x₁ < x₂ ab.`
+            : `Schiebe beide Regler exakt auf S(${f.targetD} | ${f.targetE})!`;
+        }
+        this.clearFeedback();
+        this.cb.onSave();
+      };
+      vertexD.addEventListener('input', syncVertex);
+      vertexE.addEventListener('input', syncVertex);
+    }
+
+    // Chapter 5B: Interactive parabola_fence (Optimize strawberry bed width x)
+    const fenceRange = this.body.querySelector<HTMLInputElement>('#nbFenceRange');
+    if (fenceRange) {
+      fenceRange.addEventListener('input', () => {
+        playSfx('tap');
+        const fi = Number(fenceRange.dataset.fenceF);
+        const f = task.fields[fi];
+        if (!f || f.kind !== 'parabola_fence') return;
+        const curX = Number(fenceRange.value);
+        d.values[fi] = curX;
+        const curB = Number((f.halfPerim - curX).toFixed(1));
+        const curArea = Number((curX * curB).toFixed(2));
+        const isOpt = Math.abs(curX - f.optX) < 1e-6;
+        const out = this.body.querySelector<HTMLOutputElement>('#nbFenceOut');
+        const svg = this.body.querySelector<SVGSVGElement>('#fenceSvg');
+        const note = this.body.querySelector<HTMLElement>('#fenceNote');
+        if (out) out.textContent = `x = ${String(curX).replace('.', ',')} m`;
+        if (svg) svg.innerHTML = this.renderParabolaFenceSvg(f.halfPerim, f.optX, curX);
+        if (note) {
+          note.textContent = isOpt
+            ? `✓ Maximum erreicht (${String(curX).replace('.', ',')} m × ${String(curB).replace('.', ',')} m = ${String(curArea).replace('.', ',')} m²)!`
+            : `Aktuell ${String(curX).replace('.', ',')} m × ${String(curB).replace('.', ',')} m = ${String(curArea).replace('.', ',')} m² – suche die allergrößte Fläche!`;
+        }
+        this.clearFeedback();
+        this.cb.onSave();
+      });
+    }
 
     // Chapter 6: Interactive liter_pour (Pour 250 ml bamboo cups into 1 L pitcher)
     this.body.querySelectorAll<HTMLButtonElement>('[data-literpour-f]').forEach(btn => {
@@ -3962,6 +4689,158 @@ export class NotebookDialog {
     `;
   }
 
+  private renderBinomSquareSvg(aLabel: string, b: number, active: boolean): string {
+    if (!active) {
+      return `
+        <rect x="90" y="18" width="110" height="110" rx="5" fill="#d9ebd6" stroke="#376947" stroke-width="2.4"/>
+        <text x="145" y="12" text-anchor="middle" font-size="11.5" font-weight="900" fill="#3a2617">(${esc(aLabel)} + ${b})</text>
+        <text x="82" y="76" text-anchor="end" font-size="11.5" font-weight="900" fill="#3a2617">(${esc(aLabel)} + ${b})</text>
+        <text x="145" y="77" text-anchor="middle" font-size="13" font-weight="900" fill="#215435">(${esc(aLabel)} + ${b})² = ?</text>
+      `;
+    }
+    return `
+      <!-- Top-left a^2 -->
+      <rect x="90" y="18" width="74" height="74" fill="#d9ebd6" stroke="#376947" stroke-width="2"/>
+      <text x="127" y="60" text-anchor="middle" font-size="14" font-weight="900" fill="#215435">${esc(aLabel)}²</text>
+      <!-- Top-right b*a -->
+      <rect x="168" y="18" width="32" height="74" fill="#fae6b4" stroke="#9a6820" stroke-width="2"/>
+      <text x="184" y="60" text-anchor="middle" font-size="11.5" font-weight="900" fill="#6b440c">${b}·${esc(aLabel)}</text>
+      <!-- Bottom-left a*b -->
+      <rect x="90" y="96" width="74" height="32" fill="#fae6b4" stroke="#9a6820" stroke-width="2"/>
+      <text x="127" y="116" text-anchor="middle" font-size="11.5" font-weight="900" fill="#6b440c">${b}·${esc(aLabel)}</text>
+      <!-- Bottom-right b^2 -->
+      <rect x="168" y="96" width="32" height="32" fill="#fbdcd3" stroke="#b84b3e" stroke-width="2"/>
+      <text x="184" y="116" text-anchor="middle" font-size="11" font-weight="900" fill="#8f2410">${b}·${b}</text>
+      <!-- Side labels -->
+      <text x="127" y="12" text-anchor="middle" font-size="11" font-weight="900" fill="#3a2617">${esc(aLabel)}</text>
+      <text x="184" y="12" text-anchor="middle" font-size="11" font-weight="900" fill="#9a6820">${b}</text>
+      <text x="82" y="59" text-anchor="end" font-size="11" font-weight="900" fill="#3a2617">${esc(aLabel)}</text>
+      <text x="82" y="116" text-anchor="end" font-size="11" font-weight="900" fill="#9a6820">${b}</text>
+    `;
+  }
+
+  private renderQuadCompleteHtml(p: number, q: number, active: boolean): string {
+    if (!active) {
+      return `
+        <div class="fm-eq-pill" style="display:inline-block;margin-bottom:6px">x² + ${p}·x + ${q} = 0</div>
+        <div class="fm-flow">
+          <span class="fm-node io">x² + ${p}·x = −${q}</span>
+          <span class="fm-arr">⟶ noch nicht quadratisch ergänzt</span>
+        </div>
+      `;
+    }
+    const half = p / 2;
+    return `
+      <div class="fm-eq-pill" style="display:inline-block;margin-bottom:7px">x² + ${p}·x + (${p}/2)² = −${q} + (${p}/2)²</div>
+      <div class="pt-check-box">
+        <div class="pt-card">
+          <small>1. Binomische Formel links</small>
+          <strong>(x + ${half})² = −${q} + ?</strong>
+        </div>
+        <div class="pt-card">
+          <small>Allgemeine p-q-Herleitung</small>
+          <strong>x₁,₂ = −p/2 ± √((p/2)² − q)</strong>
+        </div>
+      </div>
+    `;
+  }
+
+  private formatVertexEq(d: number, e: number): string {
+    const xPart = d === 0 ? 'x²' : d > 0 ? `(x − ${d})²` : `(x + ${Math.abs(d)})²`;
+    const yPart = e === 0 ? '' : e > 0 ? ` + ${e}` : ` − ${Math.abs(e)}`;
+    return `y = ${xPart}${yPart}`;
+  }
+
+  private renderParabolaVertexSvg(curD: number, curE: number, targetD: number, targetE: number): string {
+    const toX = (vx: number) => 38 + ((vx + 3) / 9) * 246;
+    const toY = (vy: number) => 134 - ((vy + 3) / 9) * 116;
+    let grid = '';
+    for (let gx = -3; gx <= 6; gx++) {
+      const px = toX(gx).toFixed(1);
+      grid += `<line x1="${px}" y1="18" x2="${px}" y2="134" stroke="#e6d6b5" stroke-width="1"/>`;
+      if (gx % 2 === 0 || gx === -3 || gx === 1 || gx === 3) {
+        grid += `<text x="${px}" y="147" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6b4e2e">${gx}</text>`;
+      }
+    }
+    for (let gy = -3; gy <= 6; gy++) {
+      const py = toY(gy).toFixed(1);
+      grid += `<line x1="38" y1="${py}" x2="284" y2="${py}" stroke="#e6d6b5" stroke-width="1"/>`;
+      if (gy % 2 === 0 || gy === -1 || gy === -3) {
+        grid += `<text x="31" y="${(Number(py) + 3.2).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="800" fill="#6b4e2e">${gy}</text>`;
+      }
+    }
+    const basePts: string[] = [];
+    const shiftPts: string[] = [];
+    for (let k = 0; k <= 45; k++) {
+      const vx = -3 + (k / 45) * 9;
+      basePts.push(`${toX(vx).toFixed(1)},${toY(vx * vx).toFixed(1)}`);
+      shiftPts.push(`${toX(vx).toFixed(1)},${toY((vx - curD) * (vx - curD) + curE).toFixed(1)}`);
+    }
+    const tx = toX(targetD).toFixed(1);
+    const ty = toY(targetE).toFixed(1);
+    const sx = toX(curD).toFixed(1);
+    const sy = toY(curE).toFixed(1);
+    const matched = curD === targetD && curE === targetE;
+    return `
+      <defs><clipPath id="paraVertexClip"><rect x="38" y="18" width="246" height="116"/></clipPath></defs>
+      ${grid}
+      <line x1="38" y1="${toY(0).toFixed(1)}" x2="286" y2="${toY(0).toFixed(1)}" stroke="#5b3e20" stroke-width="2"/>
+      <line x1="${toX(0).toFixed(1)}" y1="14" x2="${toX(0).toFixed(1)}" y2="134" stroke="#5b3e20" stroke-width="2"/>
+      <polyline points="${basePts.join(' ')}" fill="none" stroke="#bda47b" stroke-width="1.8" stroke-dasharray="4 3" clip-path="url(#paraVertexClip)"/>
+      <polyline points="${shiftPts.join(' ')}" fill="none" stroke="#c84f36" stroke-width="3" stroke-linecap="round" clip-path="url(#paraVertexClip)"/>
+      <circle cx="${tx}" cy="${ty}" r="7.5" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/>
+      <text x="${tx}" y="${(Number(ty) + 16).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#9a4a06">Ziel S(${targetD}|${targetE})</text>
+      ${matched ? `<circle cx="${sx}" cy="${sy}" r="9.5" fill="none" stroke="#eab308" stroke-width="2.4"/>` : ''}
+      <circle cx="${sx}" cy="${sy}" r="5" fill="#2f6b47" stroke="#fff9ea" stroke-width="1.6"/>
+    `;
+  }
+
+  private renderParabolaFenceSvg(halfPerim: number, optX: number, curX: number): string {
+    const curB = Number((halfPerim - curX).toFixed(1));
+    const curArea = Number((curX * curB).toFixed(2));
+    const maxArea = (halfPerim / 2) * (halfPerim / 2);
+    const isOpt = Math.abs(curX - optX) < 1e-6;
+
+    // Left panel: live rectangular strawberry bed
+    const rw = 16 + (curX / halfPerim) * 86;
+    const rh = 16 + (curB / halfPerim) * 86;
+    const rx = 70 - rw / 2;
+    const ry = 70 - rh / 2;
+
+    // Right panel: area parabola A(x) = x*(halfPerim - x)
+    const pLeft = 158;
+    const pW = 128;
+    const pTop = 22;
+    const pBot = 122;
+    const toPX = (vx: number) => pLeft + (vx / halfPerim) * pW;
+    const toPY = (va: number) => pBot - (va / (maxArea + 1)) * (pBot - pTop);
+    const pts: string[] = [];
+    for (let k = 0; k <= 30; k++) {
+      const vx = (k / 30) * halfPerim;
+      const va = vx * (halfPerim - vx);
+      pts.push(`${toPX(vx).toFixed(1)},${toPY(va).toFixed(1)}`);
+    }
+    const dotX = toPX(curX).toFixed(1);
+    const dotY = toPY(curArea).toFixed(1);
+    return `
+      <!-- Left: live strawberry bed -->
+      <rect x="10" y="10" width="122" height="128" rx="8" fill="#fffaf0" stroke="#e2cfad" stroke-width="1.4"/>
+      <rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="4" fill="${isOpt ? '#cbe8cc' : '#dcecd9'}" stroke="#8b5a2b" stroke-width="2.4" stroke-dasharray="5 3"/>
+      <text x="71" y="${(ry - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#5b3e20">x = ${String(curX).replace('.', ',')} m</text>
+      <text x="71" y="72" text-anchor="middle" font-size="10.5" font-weight="900" fill="#215435">A = ${String(curArea).replace('.', ',')} m²</text>
+      <text x="71" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6b4e2e">b = ${String(curB).replace('.', ',')} m</text>
+      <!-- Right: area parabola A(x) -->
+      <line x1="${pLeft}" y1="${pBot}" x2="${pLeft + pW + 6}" y2="${pBot}" stroke="#5b3e20" stroke-width="1.8"/>
+      <line x1="${pLeft}" y1="16" x2="${pLeft}" y2="${pBot}" stroke="#5b3e20" stroke-width="1.8"/>
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#c84f36" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="${dotX}" y1="${dotY}" x2="${dotX}" y2="${pBot}" stroke="#2f6b47" stroke-width="1.6" stroke-dasharray="3 3"/>
+      ${isOpt ? `<circle cx="${dotX}" cy="${dotY}" r="8.5" fill="none" stroke="#eab308" stroke-width="2.4"/>` : ''}
+      <circle cx="${dotX}" cy="${dotY}" r="4.8" fill="#2f6b47" stroke="#fff9ea" stroke-width="1.5"/>
+      <text x="${pLeft + pW / 2}" y="14" text-anchor="middle" font-size="9.5" font-weight="900" fill="#5b3e20">Fläche A(x) = −x² + ${halfPerim}·x</text>
+      <text x="${pLeft + pW / 2}" y="136" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6b4e2e">x (0 … ${halfPerim} m)</text>
+    `;
+  }
+
   private clearFeedback(): void {
     const fb = this.body.querySelector('#nbFeedback');
     if (fb) fb.innerHTML = '';
@@ -4082,6 +4961,10 @@ export class NotebookDialog {
         msg = 'Tippe zuerst auf „✂️ L-Terrasse in 2 Rechtecke teilen“, damit du beide Teilflächen siehst!';
       } else if (task.fields[0].kind === 'tri_fold' && firstBadIdx === 0) {
         msg = 'Tippe zuerst auf „↻ Zweites Dreieck anlegen“, um das ganze Rechteck zu sehen!';
+      } else if (task.fields[0].kind === 'para_shear' && firstBadIdx === 0) {
+        msg = 'Tippe zuerst auf „✂️ Ecke abschneiden & rüberschieben“, damit das Rechteck entsteht!';
+      } else if (task.fields[0].kind === 'kite_box' && firstBadIdx === 0) {
+        msg = 'Tippe zuerst auf „📦 Rechteck um den Drachen zeigen“, um das halbe Rechteck zu sehen!';
       } else if (task.fields[0].kind === 'scale_ruler' && firstBadIdx === 0) {
         const sr = task.fields[0];
         msg = `Schiebe das Lineal genau bis zum Ende der ${sr.objectLabel} (${sr.targetCm} cm)!`;
@@ -4113,6 +4996,15 @@ export class NotebookDialog {
         msg = `Schiebe den Regler zuerst exakt auf den Schnittpunkt (x = ${task.fields[0].targetX}), an dem sich beide Geraden kreuzen!`;
       } else if (task.fields[0].kind === 'zipline_span' && firstBadIdx === 0) {
         msg = 'Tippe zuerst auf „🪢 Seil spannen“, um die Seilbahn vom Baumhaus bis zur Birke zu spannen!';
+      } else if (task.fields[0].kind === 'binom_square' && firstBadIdx === 0) {
+        msg = 'Tippe zuerst auf „📐 In 4 Holzteile zerlegen“, damit du alle Teilflächen des Quadrats siehst!';
+      } else if (task.fields[0].kind === 'quad_complete' && firstBadIdx === 0) {
+        msg = 'Tippe zuerst auf „🧮 Quadratisch ergänzen“, um den Zwischenschritt zur p-q-Formel zu sehen!';
+      } else if (task.fields[0].kind === 'parabola_vertex' && firstBadIdx === 0) {
+        const pv = task.fields[0];
+        msg = `Schiebe die beiden Regler d und e zuerst exakt auf den Scheitelpunkt S(${pv.targetD} | ${pv.targetE})!`;
+      } else if (task.fields[0].kind === 'parabola_fence' && firstBadIdx === 0) {
+        msg = 'Schiebe den Zaun-Regler genau auf den höchsten Punkt der Parabel, bis die allergrößte Beetfläche leuchtet!';
       } else if (task.fields[0].kind === 'liter_pour' && firstBadIdx === 0) {
         msg = `Schöpfe zuerst alle ${task.fields[0].targetCups} Becher à ${task.fields[0].cupMl} ml in den Glaskrug, bis er genau 1 Liter voll ist!`;
       } else if (task.fields[0].kind === 'cuboid_layers' && firstBadIdx === 0) {
@@ -4163,10 +5055,10 @@ export class NotebookDialog {
       }
       playSfx('milestone');
       if (chapterId === 'ch06') this.engine.celebrate(355, 730);
-      else if (chapterId === 'ch05') this.engine.celebrate(1365, 680);
+      else if (chapterId === 'ch05' || chapterId === 'ch05b') this.engine.celebrate(1365, 680);
       else if (chapterId === 'ch04') this.engine.celebrate(305, 510);
       else if (chapterId === 'ch03') this.engine.celebrate(435, 315);
-      else if (chapterId === 'ch02') this.engine.celebrate(1210, 290);
+      else if (chapterId === 'ch02' || chapterId === 'ch02b') this.engine.celebrate(1210, 290);
       else this.engine.celebrate(chapterId === 'ch01b' ? 688 : 892, chapterId === 'ch01b' ? 280 : 560);
     } else {
       playSfx('correct');
@@ -4190,12 +5082,16 @@ export class NotebookDialog {
         const ak = task.meta.adaptiveKind;
         if (ak === 'vol_units' || ak === 'vol_cuboid' || ak === 'vol_surface' || ak === 'vol_cyl') {
           primaryFollowUp = makeCh06FollowUp(ak, task.id, task.phase);
+        } else if (ak === 'binom' || ak === 'pq_formula' || ak === 'vertex_form' || ak === 'quad_app') {
+          primaryFollowUp = makeCh05bFollowUp(ak, task.id, task.phase);
         } else if (ak === 'func_val' || ak === 'slope_b' || ak === 'two_points' || ak === 'intersect') {
           primaryFollowUp = makeCh05FollowUp(ak, task.id, task.phase);
         } else if (ak === 'freq' || ak === 'mean_med' || ak === 'prob' || ak === 'tree') {
           primaryFollowUp = makeCh04FollowUp(ak, task.id, task.phase);
         } else if (ak === 'pct_conv' || ak === 'pct_val' || ak === 'rabatt' || ak === 'dreisatz') {
           primaryFollowUp = makeCh03FollowUp(ak, task.id, task.phase);
+        } else if (ak === 'square' || ak === 'para' || ak === 'trapez' || ak === 'kite_rhombus' || ak === 'circle') {
+          primaryFollowUp = makeCh02bFollowUp(ak, task.id, task.phase);
         } else if (ak === 'rect' || ak === 'compound' || ak === 'triangle' || ak === 'scale') {
           primaryFollowUp = makeCh02FollowUp(ak, task.id, task.phase);
         } else if (ak === 'mul' || ak === 'div') {
@@ -4271,7 +5167,7 @@ export class NotebookDialog {
         ? 'MBA-Lernziel erreicht!'
         : 'Gute Basis – kurz festigen!';
 
-    const chLabel = chapterId === 'ch06' ? '6' : chapterId === 'ch05' ? '5' : chapterId === 'ch04' ? '4' : chapterId === 'ch03' ? '3' : chapterId === 'ch02' ? '2' : (chapterId === 'ch01b' ? '1B' : '1A');
+    const chLabel = chapterId === 'ch06' ? '6' : chapterId === 'ch05b' ? '5B' : chapterId === 'ch05' ? '5A' : chapterId === 'ch04' ? '4' : chapterId === 'ch03' ? '3' : chapterId === 'ch02b' ? '2B' : chapterId === 'ch02' ? '2A' : (chapterId === 'ch01b' ? '1B' : '1A');
     const guide = CHAPTER_GUIDES[chapterId];
     const nextChapter = getNextChapterInStory(chapterId);
     const nextGuide = nextChapter ? CHAPTER_GUIDES[nextChapter] : null;
@@ -4316,13 +5212,13 @@ export class NotebookDialog {
 
     const summaryCrop = chapterId === 'ch06'
       ? { x: 65, y: 585, w: 660, h: 310 }
-      : chapterId === 'ch05'
+      : (chapterId === 'ch05' || chapterId === 'ch05b')
         ? { x: 1165, y: 515, w: 430, h: 325 }
         : chapterId === 'ch04'
           ? { x: 55, y: 310, w: 420, h: 315 }
           : chapterId === 'ch03'
             ? { x: 205, y: 175, w: 390, h: 280 }
-            : chapterId === 'ch02'
+            : (chapterId === 'ch02' || chapterId === 'ch02b')
               ? { x: 985, y: 95, w: 480, h: 380 }
               : (chapterId === 'ch01b' ? { x: 495, y: 145, w: 420, h: 270 } : { x: 640, y: 375, w: 480, h: 310 });
 
