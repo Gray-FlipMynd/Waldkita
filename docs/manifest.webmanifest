@@ -1,0 +1,10 @@
+{
+  "name": "Matholia · Waldkita Fuchsbau",
+  "short_name": "Matholia",
+  "description": "Handgemalte Waldkita-Lernwelt für die Erzieherausbildung (MBA Klasse 10) – 100 % offline & DSGVO-sicher.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#2f4e3a",
+  "theme_color": "#3f6b4e",
+  "lang": "de"
+}

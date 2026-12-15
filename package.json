@@ -1,0 +1,17 @@
+{
+  "name": "matholia-waldkita-fuchsbau",
+  "version": "1.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config waldkita/vite.config.ts",
+    "build": "tsc -p waldkita/tsconfig.json --noEmit && vite build --config waldkita/vite.config.ts",
+    "test": "tsx waldkita/tests/test_waldkita_core.ts"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.4.6"
+  }
+}

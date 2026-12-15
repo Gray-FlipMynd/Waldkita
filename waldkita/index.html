@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3f6b4e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%233f6f4f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%A6%8A%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Matholia · Waldkita Fuchsbau</title>
+</head>
+<body>
+  <canvas id="world" aria-label="Waldkita Fuchsbau. Tippe auf die Lichtung oder nutze WASD und Pfeiltasten."></canvas>
+
+  <header class="hud-top">
+    <button type="button" class="linen-pill place-btn" id="placesBtn" aria-label="Orte auf der Lichtung">
+      <span class="fox-badge" aria-hidden="true">🦊</span>
+      <span class="place-text">
+        <strong>Waldkita Fuchsbau</strong>
+        <small id="placeSub">Kapitel 1 · Bauwagen</small>
+      </span>
+    </button>
+
+    <div class="hud-right">
+      <button type="button" class="linen-circle" id="daylightBtn" aria-label="Tageszeit wechseln" title="Tageslicht wechseln (Morgen · Goldene Stunde · Abendlicht)">
+        <span id="daylightIco">☀️</span>
+      </button>
+      <button type="button" class="linen-circle recall-hud-btn" id="recallBtn" aria-label="Erinnerungskarten" title="Erinnerungskarten & Prüfungsreife">
+        <span>🧠</span>
+        <span id="recallBadge" class="hud-badge" hidden>0</span>
+      </button>
+      <button type="button" class="linen-circle" id="albumBtn" aria-label="Skizzenbuch & Polaroids" title="Skizzenbuch & Polaroids">
+        <span>📔</span>
+      </button>
+      <button type="button" class="linen-circle" id="settingsBtn" aria-label="Einstellungen" title="Einstellungen">
+        <span>⚙️</span>
+      </button>
+    </div>
+  </header>
+
+  <footer class="hud-bottom">
+    <button type="button" class="story-cta" id="questBtn">
+      <span class="cta-ico" id="questIco" aria-hidden="true">🥧</span>
+      <span class="cta-copy">
+        <small id="questKicker">Kapitel 1 · Bruchrechnung</small>
+        <strong id="questTitle">Bauwagen-Backstube</strong>
+      </span>
+      <span class="cta-arrow" aria-hidden="true">›</span>
+    </button>
+  </footer>
+
+  <div id="panBanner" class="pan-banner" role="status" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="notebookModal" class="notebook-modal" aria-modal="true">
+    <div class="notebook-spiral" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <button type="button" class="modal-close" id="closeModalBtn" aria-label="Schließen">×</button>
+    <div id="notebookBody" class="notebook-body"></div>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
